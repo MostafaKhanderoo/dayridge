@@ -12,7 +12,7 @@ Saving a blank or whitespace-only name keeps the form open and focuses the field
 
 ## Field rules and accessibility
 
-[app.js](../app.js) uses required inputs and a non-whitespace pattern. Task names allow 160 characters and goal and list names allow 28. The shared modal uses an inline `role="alert"` with `aria-invalid` and `aria-describedby` instead of a browser tooltip. [style.css](../style.css) provides the warning layout. [persian.js](../persian.js) supplies translated text.
+[app.js](../web/app.js) uses required inputs and a non-whitespace pattern. Task names allow 160 characters and goal and list names allow 28. The shared modal uses an inline `role="alert"` with `aria-invalid` and `aria-describedby` instead of a browser tooltip. [style.css](../web/style.css) provides the warning layout. [persian.js](../web/persian.js) supplies translated text.
 
 A time target or linked task needs a positive combined duration. The duration warning identifies both fields and focuses hours. Entering minutes alone is valid. Daily goals require a positive integer day count.
 

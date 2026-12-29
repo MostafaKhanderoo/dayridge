@@ -1,5 +1,9 @@
 # Dayridge change history
 
+## 2026-12-29 · Project layout
+
+Moved the shared planner and public assets from the root to web/ and both browser checks to tests/. Updated package.json and the [development guide](development.md) so the existing npm commands still build to dist/ for both installers. Updated source links throughout the guides and recorded the preference for plain commit messages in AGENTS.md. The build, Windows import checks, desktop and mobile planner tests, leap day and Nowruz passed. Storage and release files are unchanged.
+
 ## 2026-12-29 · Release verification
 
 Published [v1.0.0](https://github.com/MostafaKhanderoo/dayridge/releases/tag/v1.0.0) from snapshot 100f017. GitHub reported a public repository and a stable, published release. Both top-of-README URLs downloaded anonymously and matched the original SHA-256 values in the release notes. The public snapshot contains an inactive Pages example because the GitHub session lacked workflow permission. No Pages site was deployed. See [publishing](publishing.md) for branch details. This verification update changes documentation only.

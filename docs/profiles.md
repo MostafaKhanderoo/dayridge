@@ -10,6 +10,6 @@ Profiles organize a shared device. Anyone with access to the unlocked app can sw
 
 ## Implementation and verification
 
-[storage.js](../storage.js) preserves the original two keys for Default. The dayridge-profiles index stores names, generated identifiers and the last selection. Additional planner and stopwatch keys end in the profile identifier. Each open page keeps its loaded identifier until reload, so a change in another tab cannot redirect its writes. Avoid simultaneous edits to the same planner.
+[storage.js](../web/storage.js) preserves the original two keys for Default. The dayridge-profiles index stores names, generated identifiers and the last selection. Additional planner and stopwatch keys end in the profile identifier. Each open page keeps its loaded identifier until reload, so a change in another tab cannot redirect its writes. Avoid simultaneous edits to the same planner.
 
-[app.js](../app.js) handles the picker with translations in [persian.js](../persian.js). [test.mjs](../test.mjs) switches profiles at both browser widths and compares the original saved planner byte for byte. Also check separate laps, exports and language settings after restarting the app.
+[app.js](../web/app.js) handles the picker with translations in [persian.js](../web/persian.js). [tests/planner.mjs](../tests/planner.mjs) switches profiles at both browser widths and compares the original saved planner byte for byte. Also check separate laps, exports and language settings after restarting the app.

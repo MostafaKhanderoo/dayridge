@@ -16,6 +16,6 @@ Sessions are separate for each [profile](profiles.md). Switching does not pause 
 
 The [Windows app](windows.md) saves stopwatch state in a separate file. Planner imports leave it alone. Save time to a task before exporting the planner to transfer that duration.
 
-[stopwatch.js](../stopwatch.js) keeps accumulated milliseconds, start timestamp and laps separately from planner data. [stopwatch.css](../stopwatch.css) styles the display. [app.js](../app.js) handles task selection and duration changes in `logSession`.
+[stopwatch.js](../web/stopwatch.js) keeps accumulated milliseconds, start timestamp and laps separately from planner data. [stopwatch.css](../web/stopwatch.css) styles the display. [app.js](../web/app.js) handles task selection and duration changes in `logSession`.
 
 Record two unequal laps, reload while running and pause. Compare the CSV with the lap table. Save a short session to an open task and verify one minute appears without marking the task complete.

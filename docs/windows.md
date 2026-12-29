@@ -15,7 +15,7 @@ The original files belong to Default. [New profiles](profiles.md) have a unique 
 
 Press Win+R and enter `%LOCALAPPDATA%\Dayridge\Data`. The current files are **dayridge-v1.json** and **dayridge-watch-v1.json**. They contain plain text. Close the app and copy the entire folder to a separate drive regularly. Protect these copies as personal information.
 
-[storage.js](../storage.js) validates records and stops startup on unreadable data. [Dayridge.cs](../windows/Dayridge.cs) flushes a temporary file, compares its contents, then replaces the old file with a backup. Each file retains up to 30 rolling previous versions under normal cleanup. Pre-import copies marked **restore** are retained separately. The files are saved independently. Local history cannot protect against drive loss or every possible error.
+[storage.js](../web/storage.js) validates records and stops startup on unreadable data. [Dayridge.cs](../windows/Dayridge.cs) flushes a temporary file, compares its contents, then replaces the old file with a backup. Each file retains up to 30 rolling previous versions under normal cleanup. Pre-import copies marked **restore** are retained separately. The files are saved independently. Local history cannot protect against drive loss or every possible error.
 
 If a write warning appears, export any changes before closing and check free space. On a read error, copy the folder first. Use the recovery button and select a known good JSON for the indicated key, typically the latest matching **previous** file. To revert an unwanted planner import use the matching **restore** copy in Settings. Restore a planner only from a trusted source.
 

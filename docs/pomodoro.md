@@ -16,4 +16,4 @@ Completion sound defaults on. Preview the phase chime with the speaker. Browser 
 
 ## Implementation and checks
 
-[Pomodoro logic](../pomodoro.js) handles Web Audio, phase changes and task credit. [Styles](../pomodoro.css) control the dialog. Test a one-minute focus and break with auto-start on. Verify only focus earns time, then repeat muted and test pause, reset, reload and early completion.
+[Pomodoro logic](../web/pomodoro.js) handles Web Audio, phase changes and task credit. [Styles](../web/pomodoro.css) control the dialog. Test a one-minute focus and break with auto-start on. Verify only focus earns time, then repeat muted and test pause, reset, reload and early completion.

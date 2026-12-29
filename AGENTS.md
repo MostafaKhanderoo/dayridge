@@ -1,5 +1,7 @@
 # Dayridge documentation policy
 
+Write short, conversational commit messages that describe what changed in plain language. Keep each commit focused on one change.
+
 After every project change, update documentation in the same work session and include it with the change. This applies to features, fixes, design, localization, data, tests, configuration and deployment.
 
 1. Read [the documentation index](docs/README.md) and affected guides. Update each affected guide to describe the current behavior. For a new section, create a descriptive Markdown file under docs and link it from the index.

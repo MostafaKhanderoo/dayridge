@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Change history](changes.md)
 
-[landscape.js](../landscape.js) builds the illustrated banner from SVG layers including ridges, pines, mist and foreground plants. [style.css](../style.css) controls theme colors and sky animation. In dark mode stars vary in brightness, the moon shifts slightly and meteors cross the sky.
+[landscape.js](../web/landscape.js) builds the illustrated banner from SVG layers including ridges, pines, mist and foreground plants. [style.css](../web/style.css) controls theme colors and sky animation. In dark mode stars vary in brightness, the moon shifts slightly and meteors cross the sky.
 
 ## Occasional rustling
 

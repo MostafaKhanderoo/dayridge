@@ -6,7 +6,7 @@ Open a daily goal to browse months with the arrows. **Today** returns to the cur
 
 ## Counting rules
 
-`mountHistory` in [app.js](../app.js) sorts unique local dates and compares neighboring calendar days using [schedule.js](../schedule.js). The longest streak is the largest consecutive run. The current streak is the final run if it ends today or yesterday. A full missed day ends the current run. Browsing another month does not change either statistic.
+`mountHistory` in [app.js](../web/app.js) sorts unique local dates and compares neighboring calendar days using [schedule.js](../web/schedule.js). The longest streak is the largest consecutive run. The current streak is the final run if it ends today or yesterday. A full missed day ends the current run. Browsing another month does not change either statistic.
 
 | Example | Total | Current | Longest |
 | --- | ---: | ---: | ---: |

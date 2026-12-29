@@ -13,6 +13,6 @@ Use **Today** for the local date, **Upcoming** for later dates, **Important** fo
 
 ## Implementation and checks
 
-In [app.js](../app.js), `matches` selects records by view, `render` filters and sorts them, and `row` builds the task controls. The app checks for a new local day every 30 seconds.
+In [app.js](../web/app.js), `matches` selects records by view, `render` filters and sorts them, and `row` builds the task controls. The app checks for a new local day every 30 seconds.
 
 Create a starred task for tomorrow, find it by a note, then complete and reopen it. Verify the Upcoming, Important and Completed views. Delete and undo the task, then remove its list and verify the task survives.

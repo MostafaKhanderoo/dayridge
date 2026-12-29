@@ -2,9 +2,9 @@
   "name": "dayridge",
   "version": "1.0.0",
   "scripts": {
-    "test": "node test.mjs",
-    "dev": "vite",
-    "build": "vite build --base=./"
+    "test": "node tests/planner.mjs",
+    "dev": "vite web",
+    "build": "vite build web --base=./ --outDir ../dist --emptyOutDir"
   },
   "description": "A local-first daily task planner",
   "devDependencies": {

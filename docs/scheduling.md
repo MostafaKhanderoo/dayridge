@@ -15,6 +15,6 @@ Open **Date** or **Start time** in the task form. Pick Today, Tomorrow or In a w
 
 ## Implementation and checks
 
-[mountSchedule and calendarMath](../schedule.js) handle field display, navigation and local date arithmetic. [Picker styles](../schedule.css) control layout. Local noon and calendar-day shifts avoid assuming every day lasts exactly 24 hours. The [history view](streaks.md) reuses the date helpers.
+[mountSchedule and calendarMath](../web/schedule.js) handle field display, navigation and local date arithmetic. [Picker styles](../web/schedule.css) control layout. Local noon and calendar-day shifts avoid assuming every day lasts exactly 24 hours. The [history view](streaks.md) reuses the date helpers.
 
 Save a leap day and check it after switching languages. Test navigation over Nowruz, cancel a changed draft and clear only the time. Verify the saved task stays on the intended day.

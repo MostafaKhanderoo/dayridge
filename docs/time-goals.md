@@ -8,7 +8,7 @@ Select **Add goal**, enter a name and a positive target in hours, minutes or bot
 
 Adding a task from a time goal preselects it. A linked task requires positive time spent. An independent task can omit duration. A scheduled start time never adds minutes.
 
-[app.js](../app.js) computes `earned` across all dates each time progress is displayed. For each linked task it uses **one** of two values.
+[app.js](../web/app.js) computes `earned` across all dates each time progress is displayed. For each linked task it uses **one** of two values.
 
 | Task state | Contribution |
 | --- | --- |

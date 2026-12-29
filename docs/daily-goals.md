@@ -12,4 +12,4 @@ Choose **Add goal → Daily goal**, name the activity and enter a positive whole
 
 ## Implementation and checks
 
-See `goalForm`, `dailyCard`, `dailySection`, `earned` and `checkDay` in [app.js](../app.js). Check in once, reload and verify that another click cannot advance the same goal. Check a different goal on the same day. Verify both histories independently and inspect the [calendar and streaks](streaks.md).
+See `goalForm`, `dailyCard`, `dailySection`, `earned` and `checkDay` in [app.js](../web/app.js). Check in once, reload and verify that another click cannot advance the same goal. Check a different goal on the same day. Verify both histories independently and inspect the [calendar and streaks](streaks.md).

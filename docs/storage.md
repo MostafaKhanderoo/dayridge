@@ -11,7 +11,7 @@ The web version uses local storage for the current origin and profile. A differe
 
 These are the Default profile keys. [Additional profiles](profiles.md) use the same keys with a unique ID suffix and a shared dayridge-profiles index. The [Android app](android.md) keeps records in WebView storage and sends exports to the system document picker. Windows stores the index and each record as separate files. Export each planner individually.
 
-[storage.js](../storage.js) validates planner and stopwatch data on load. Unreadable records stop loading instead of being replaced. [app.js](../app.js) initializes an absent planner and supplies missing goals and theme defaults for older profiles. A failed write warns that changes are temporary. [stopwatch.js](../stopwatch.js) reads its own session independently.
+[storage.js](../web/storage.js) validates planner and stopwatch data on load. Unreadable records stop loading instead of being replaced. [app.js](../web/app.js) initializes an absent planner and supplies missing goals and theme defaults for older profiles. A failed write warns that changes are temporary. [stopwatch.js](../web/stopwatch.js) reads its own session independently.
 
 ## Export and checks
 
