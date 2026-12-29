@@ -6,6 +6,8 @@ Dark mode is the initial default. Use **Light Mode** or **Dark Mode** and **فا
 
 ## Interface
 
+The profile picker and Settings occupy separate rows at the bottom of the sidebar. Check that the Settings label stays on one line when viewing the default profile.
+
 The desktop sidebar becomes a drawer on small screens. The progress banner uses a [landscape](landscape.md) behind the view title and progress. Timer icons keep their dialogs out of the way until opened.
 
 [app.js](../web/app.js) applies preferences and translates interface strings through [persian.js](../web/persian.js), falling back to English. Sample labels can be translated. User-entered names remain as written. Persian uses right-to-left layout, localized numerals and [Solar Hijri scheduling](scheduling.md). Duration entry accepts Persian, Arabic and Western digits.

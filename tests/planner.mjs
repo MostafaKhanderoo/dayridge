@@ -24,6 +24,10 @@ try {
       ),
     );
     if (width === 1280) {
+      const profile = await page.locator("footer [data-action=profiles]").boundingBox();
+      const settings = await page.locator("footer [data-action=settings]").boundingBox();
+      assert(profile.y + profile.height <= settings.y + 1);
+      assert(settings.height < 60, "Settings should fit on a single row");
       const sprigs = page.locator(".sprig");
       await page.waitForFunction(
         () => document.querySelector(".sprig").getAnimations().length > 0,

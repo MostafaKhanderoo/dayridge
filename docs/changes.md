@@ -1,5 +1,9 @@
 # Dayridge change history
 
+## 2026-12-29 · Sidebar labels
+
+Removed the conflicting footer direction in web/style.css so the profile name and Settings have separate rows. Added a layout check in tests/planner.mjs. The build, desktop and mobile tests, leap day and Nowruz checks passed. The [appearance guide](appearance.md) describes the layout. Existing release binaries remain unchanged.
+
 ## 2026-12-29 · Project layout
 
 Moved the shared planner and public assets from the root to web/ and both browser checks to tests/. Updated package.json and the [development guide](development.md) so the existing npm commands still build to dist/ for both installers. Updated source links throughout the guides and recorded the preference for plain commit messages in AGENTS.md. The build, Windows import checks, desktop and mobile planner tests, leap day and Nowruz passed. Storage and release files are unchanged.

@@ -698,7 +698,6 @@ footer {
   align-items: center;
   border-top: 1px solid var(--line);
   padding-top: 8px;
-  flex-direction: row-reverse;
 }
 footer .nav {
   border: 0;
