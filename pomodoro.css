@@ -1,0 +1,318 @@
+.pomo {
+  --tone: #7552e3;
+  --track: #efecfb;
+  --tint: #f5f3fd;
+  --dialText: #6740cd;
+  --surface: white;
+}
+.pomo.rest {
+  --tone: #12826b;
+  --track: #dbf4eb;
+  --tint: #edf9f5;
+  --dialText: #14705f;
+}
+[data-theme="dark"] .pomo {
+  --track: #373450;
+  --tint: #252539;
+  --tone: #a18bff;
+  --dialText: #baaaff;
+  --surface: #1b1d2a;
+}
+[data-theme="dark"] .pomo.rest {
+  --track: #233e41;
+  --tint: #203637;
+  --tone: #57d3af;
+  --dialText: #7cdebe;
+}
+.phases,
+.pomoButtons,
+.lengths,
+.pomoField div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.phases,
+.pomoField div {
+  background: var(--tint);
+  padding: 4px;
+  border-radius: 12px;
+}
+.phases button {
+  height: 36px;
+  font-size: 14px;
+  font-weight: 550;
+  flex: 1;
+  color: var(--muted);
+  border-radius: 9px;
+}
+.phases .current {
+  color: var(--dialText);
+  background: var(--surface);
+  box-shadow: 0 2px 6px #16142f17;
+}
+.dial {
+  width: clamp(164px, 26vh, 216px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--tone) var(--remaining), var(--track) 0);
+  padding: 7px;
+  margin: 22px auto;
+  box-shadow: 0 0 0 6px var(--tint);
+}
+.dial > div {
+  border-radius: 50%;
+  background: radial-gradient(var(--surface) 30%, var(--tint));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  gap: 5px;
+}
+.dial span,
+.pomoStatus {
+  color: var(--dialText);
+}
+.dial [role="timer"] {
+  font:
+    620 clamp(34px, 5.6vh, 46px) "Inter Variable",
+    "Vazirmatn Variable",
+    sans-serif;
+  letter-spacing: -1.6px;
+  font-variant-numeric: tabular-nums;
+}
+.dial small,
+.pomoHint {
+  font-size: 13px;
+  color: var(--muted);
+}
+.pomoButtons {
+  justify-content: center;
+}
+.pomoButtons .primary {
+  min-width: 145px;
+  background: #704fe2;
+}
+.rest .pomoButtons .primary {
+  background: #167d68;
+}
+.pomoButtons .icon {
+  border: 1px solid var(--line);
+  height: 40px;
+  width: 40px;
+  color: var(--dialText);
+}
+.pomo button:disabled,
+.pomo input:disabled,
+.pomo select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pomoStatus:not(:empty) {
+  text-align: center;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+}
+.lengths {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  margin-top: 19px;
+  gap: 16px;
+}
+.pomoField {
+  flex: 1;
+  min-width: 0;
+}
+.pomo label {
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+.pomoField div {
+  gap: 0;
+  justify-content: space-between;
+}
+.pomoField button {
+  height: 34px;
+  width: 34px;
+  color: var(--dialText);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.pomoField button:enabled:hover {
+  background: var(--track);
+}
+.pomo .pomoField input:not([type="radio"]) {
+  text-align: center;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  min-width: 0;
+  padding: 5px 0;
+  margin: 0;
+  font-size: 16px;
+}
+.pomoHint {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 930px) {
+  .tools .sort span {
+    display: none;
+  }
+  .tools .sort {
+    padding: 0;
+    width: 38px;
+  }
+}
+@media (max-width: 415px) {
+  .tools button.icon,
+  .tools button.sort {
+    width: 37px;
+  }
+}
+@media (max-width: 460px) {
+  .tools b {
+    display: none;
+  }
+  .tools,
+  .tools:lang(fa) {
+    gap: 4px;
+  }
+  .tools .sort,
+  .tools .icon {
+    width: 34px;
+    height: 36px;
+  }
+  .tools .primary {
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 415px) {
+  .tools {
+    flex-wrap: wrap;
+  }
+  .tools b {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .tools h2 {
+    flex-basis: auto;
+    margin-bottom: 6px;
+  }
+  .tools .spacer {
+    flex: 0 0 100%;
+    height: 0;
+  }
+  .tools .primary {
+    margin-inline-start: auto;
+  }
+  .lengths {
+    gap: 9px;
+  }
+  .pomoField button {
+    width: 30px;
+  }
+}
+.tools h2 {
+  white-space: nowrap;
+}
+@media (max-width: 350px) {
+  .tools button.icon,
+  .tools button.sort {
+    width: 32px;
+  }
+  .tools .primary {
+    padding: 0 6px;
+  }
+}
+.pomo .pomoField input[aria-invalid="true"] {
+  outline: 1px solid #e59756;
+}
+.pomo button:disabled {
+  cursor: default;
+}
+.pomoOptions {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 8px;
+}
+.pomoOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 520;
+  min-height: 38px;
+}
+.pomoOption > svg {
+  color: var(--dialText);
+}
+.pomoOption span {
+  flex: 1;
+}
+.pomoOption .icon {
+  color: var(--dialText);
+}
+.pomoOption .pomoSwitch {
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 20px;
+  justify-content: flex-start;
+  background: #898ba2;
+  flex-shrink: 0;
+}
+.pomoSwitch::after {
+  content: "";
+  background: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #1c192042;
+}
+.pomoSwitch[aria-checked="true"] {
+  background: #7353e3;
+}
+.rest .pomoSwitch[aria-checked="true"] {
+  background: #18846e;
+}
+.pomoSwitch[aria-checked="true"]::after {
+  transform: translateX(16px);
+}
+[dir="rtl"] .pomoSwitch[aria-checked="true"]::after {
+  transform: translateX(-16px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pomoSwitch::after {
+    transition: transform 0.16s ease;
+  }
+}
+@media (max-height: 820px) {
+  form:has(.pomo) {
+    padding-block: 15px;
+  }
+  form:has(.pomo) .top {
+    margin-bottom: 10px;
+  }
+  .pomo .dial {
+    width: clamp(128px, 22vh, 181px);
+    margin: 15px auto;
+  }
+  .pomo .dial [role="timer"] {
+    font-size: clamp(28px, 5vh, 40px);
+  }
+  .pomo .lengths {
+    padding: 10px 0;
+    margin-top: 12px;
+  }
+  .pomoOptions {
+    margin-top: 9px;
+    padding-top: 5px;
+  }
+  .pomoOption {
+    min-height: 34px;
+  }
+}

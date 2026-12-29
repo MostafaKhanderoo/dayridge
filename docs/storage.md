@@ -1,0 +1,20 @@
+# Local data and exports
+
+[All guides](README.md) · [Change history](changes.md)
+
+The web version uses local storage for the current origin and profile. A different port, deployed site, browser or device has separate data. Clearing site data removes web records. There is no account or cloud sync. [Windows](windows.md) stores both keys as separate JSON files and supports planner import.
+
+| Key | Contents | Export |
+| --- | --- | --- |
+| `dayridge-v1` | Tasks, lists, goals, check-in dates, preferences and Pomodoro state when initialized | Settings JSON |
+| `dayridge-watch-v1` | Stopwatch base, start and laps | Separate lap CSV |
+
+These are the Default profile keys. [Additional profiles](profiles.md) use the same keys with a unique ID suffix and a shared dayridge-profiles index. The [Android app](android.md) keeps records in WebView storage and sends exports to the system document picker. Windows stores the index and each record as separate files. Export each planner individually.
+
+[storage.js](../storage.js) validates planner and stopwatch data on load. Unreadable records stop loading instead of being replaced. [app.js](../app.js) initializes an absent planner and supplies missing goals and theme defaults for older profiles. A failed write warns that changes are temporary. [stopwatch.js](../stopwatch.js) reads its own session independently.
+
+## Export and checks
+
+Use **Settings → Export tasks, goals and lists** to download `dayridge-YYYY-MM-DD.json`. This is a readable copy of the planner database. Treat it as private because it can contain personal notes. Export laps from the [stopwatch](stopwatch.md) before saving or resetting.
+
+In a temporary profile, create a goal, check in, change theme and reload. Compare the JSON with the visible records. Confirm the separate stopwatch session is absent from JSON. Never clear a real profile to test first launch.

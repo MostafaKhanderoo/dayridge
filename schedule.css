@@ -1,0 +1,399 @@
+.scheduleFields {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.scheduleFields > div {
+  min-width: 0;
+}
+.scheduleTrigger {
+  width: 100%;
+  margin-top: 7px;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid #dcdce7;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 480;
+  justify-content: start;
+  gap: 8px;
+  white-space: nowrap;
+}
+.scheduleTrigger span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scheduleTrigger svg:first-child,
+.clockTop svg {
+  color: var(--purple);
+}
+.scheduleTrigger svg:last-child {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+[data-theme="dark"] .scheduleTrigger {
+  background: #131520;
+  border-color: #353749;
+}
+.scheduleTrigger:hover,
+[data-theme="dark"] .scheduleTrigger:hover {
+  border-color: var(--purple);
+}
+.schedulePicker {
+  --soft: #f4f3fc;
+  --tint: #ede9ff;
+  --ink: #6545df;
+  --dim: #a1a1b3;
+  --accent: #7052e4;
+  width: min(402px, 95vw);
+  max-height: 94dvh;
+  color: #242337;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: 0 26px 90px #130e3c55;
+}
+[data-theme="dark"] .schedulePicker {
+  --soft: #252637;
+  --tint: #393255;
+  --ink: #c2b2ff;
+  --dim: #737790;
+  --accent: #795ae8;
+  background: #1b1d2b;
+  color: #f5f4ff;
+  border-color: #3a394f;
+}
+.schedulePicker::backdrop {
+  backdrop-filter: blur(4px);
+  background: #12112742;
+}
+.scheduleTop,
+.monthNav,
+.clockTop,
+.scheduleEnd,
+.clockRow,
+.timePresets,
+.quickDates {
+  display: flex;
+  align-items: center;
+}
+.scheduleTop {
+  gap: 12px;
+  padding: 19px 22px;
+  background: linear-gradient(115deg, var(--tint), transparent);
+  border-bottom: 1px solid var(--line);
+}
+.scheduleTop h2 {
+  font-size: 19px;
+  font-weight: 660;
+  letter-spacing: -0.4px;
+}
+.pickedDate {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.calendarMark {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  border-radius: 13px;
+  width: 40px;
+  height: 40px;
+  color: white;
+  box-shadow: 0 4px 12px #6347c928;
+}
+.scheduleTop button,
+.clockTop button {
+  margin-inline-start: auto;
+}
+.pickerBody {
+  padding: 16px 21px 18px;
+}
+.quickDates,
+.timePresets {
+  gap: 7px;
+}
+.quickDates button,
+.timePresets button {
+  border: 1px solid var(--line);
+  flex: 1;
+  font-size: 12px;
+  font-weight: 550;
+  min-height: 35px;
+  border-radius: 10px;
+  gap: 5px;
+}
+.quickDates [aria-pressed="true"],
+.schedulePicker button:not(.primary):hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+.quickDates [aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.monthNav {
+  margin: 15px 0 6px;
+  gap: 6px;
+}
+.monthNav button:first-child {
+  margin-inline-end: auto;
+  font-size: 16px;
+  font-weight: 650;
+  padding: 7px 5px;
+  border-radius: 8px;
+}
+.monthNav .icon {
+  border: 1px solid var(--line);
+  color: inherit;
+}
+.dayGrid,
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 2px;
+  place-items: center;
+  text-align: center;
+}
+.dayGrid span {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+  line-height: 30px;
+}
+.dayGrid button,
+.monthGrid button {
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  width: min(100%, 40px);
+  height: 37px;
+  font-variant-numeric: tabular-nums;
+}
+.dayGrid button.outside {
+  color: var(--dim);
+}
+.dayGrid [aria-current="date"] {
+  color: var(--ink);
+  font-weight: 750;
+}
+.dayGrid [aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.schedulePicker .dayGrid button[aria-pressed="true"],
+.schedulePicker .monthGrid .chosen,
+.schedulePicker .period button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 3px 9px #6245ce30;
+}
+.monthGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 12px 0;
+  gap: 8px;
+}
+.monthGrid button {
+  background: var(--soft);
+  width: 100%;
+  height: 54px;
+}
+.clockTop {
+  gap: 7px;
+  border-top: 1px solid var(--line);
+  margin: 14px 0 9px;
+  padding-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.clockTop button {
+  font-weight: 550;
+  font-size: 12px;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px;
+}
+.timePresets button {
+  font-size: 12px;
+  min-height: 34px;
+  background: var(--soft);
+  border: 0;
+}
+.timePresets svg {
+  color: var(--ink);
+}
+.clockRow {
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.clockRow strong {
+  font-size: 22px;
+  color: var(--muted);
+}
+.segment {
+  background: var(--soft);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.segment input,
+.segment button {
+  width: 70px;
+  text-align: center;
+  border: none;
+  padding: 0;
+  background: none;
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 570;
+  border-radius: 0;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.segment input:focus {
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.segment button {
+  height: 23px;
+  color: var(--muted);
+}
+.period {
+  display: grid;
+  gap: 4px;
+  margin-left: 4px;
+}
+.period button {
+  background: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 9px;
+  min-width: 48px;
+  height: 36px;
+}
+.clockError:not(:empty) {
+  font-size: 13px;
+  margin: 6px 0 12px;
+  text-align: center;
+  color: #c33750;
+}
+[data-theme="dark"] .clockError {
+  color: #ffabb6;
+}
+.scheduleEnd {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 13px 22px;
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+  background: inherit;
+}
+.scheduleEnd button {
+  font-weight: 560;
+  font-size: 14px;
+  padding: 0 18px;
+  height: 40px;
+  border-radius: 10px;
+}
+.scheduleEnd .primary {
+  background: var(--accent);
+  min-width: 118px;
+}
+.scheduleEnd .primary:hover {
+  background: #5e41d1;
+}
+.schedulePicker:lang(fa) :is(.quickDates, .timePresets, .clockTop) button {
+  font-size: 13px;
+}
+@media (max-height: 760px) {
+  .scheduleTop {
+    padding-block: 12px;
+  }
+  .pickerBody {
+    padding-block: 10px;
+  }
+  .dayGrid button {
+    height: 33px;
+  }
+  .monthNav,
+  .clockTop {
+    margin-top: 8px;
+  }
+  .scheduleEnd {
+    padding-block: 9px;
+  }
+}
+@media (max-width: 440px) {
+  .pickerBody {
+    padding-inline: 14px;
+  }
+  .scheduleFields {
+    gap: 8px;
+  }
+  .scheduleTrigger {
+    gap: 5px;
+    font-size: 13px;
+    padding: 7px;
+  }
+  .scheduleTop {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .timePresets svg,
+  .scheduleTrigger svg:last-child {
+    display: none;
+  }
+  .scheduleTrigger {
+    font-size: 12px;
+  }
+}
+.schedulePicker button[aria-pressed] {
+  transition: none;
+}
+.schedulePicker .segment input {
+  background: transparent;
+}
+@media (max-height: 690px) {
+  .scheduleTop {
+    padding-block: 8px;
+  }
+  .scheduleTop h2 {
+    font-size: 16px;
+  }
+  .dayGrid button {
+    height: 30px;
+  }
+  .dayGrid span {
+    line-height: 24px;
+  }
+  .pickerBody {
+    padding-block: 8px;
+  }
+  .monthNav {
+    margin: 6px 0 2px;
+  }
+  .clockTop {
+    margin: 6px 0;
+    padding-top: 4px;
+  }
+  .clockRow {
+    margin-bottom: 7px;
+  }
+  .scheduleEnd {
+    padding-block: 7px;
+  }
+}

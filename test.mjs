@@ -1,0 +1,563 @@
+import { preview } from "vite";
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const server = await preview({ preview: { host: "127.0.0.1", port: 0 } });
+let browser;
+try {
+  browser = await chromium.launch({
+    channel: process.env.BROWSER_CHANNEL || "chrome",
+  });
+  for (const width of [1280, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    page.setDefaultTimeout(3000);
+    page.on("pageerror", console.error);
+    await page.goto(server.resolvedUrls.local[0]);
+    await page.waitForSelector("article");
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: "screenshots/" + width + ".png",
+      fullPage: true,
+    });
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    if (width === 1280) {
+      const sprigs = page.locator(".sprig");
+      await page.waitForFunction(
+        () => document.querySelector(".sprig").getAnimations().length > 0,
+        null,
+        { timeout: 8500 },
+      );
+      const delays = await sprigs.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAnimations()[0].effect.getTiming().delay),
+      );
+      assert.equal(new Set(delays).size, delays.length);
+      assert(Math.max(...delays) > 800);
+      assert(
+        await page
+          .locator('use[href="#fir"]')
+          .evaluateAll((nodes) =>
+            nodes.every((node) => !node.getAnimations().length),
+          ),
+      );
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.waitForFunction(
+        () => !document.querySelector(".sprig").getAnimations().length,
+      );
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+    }
+    const click = (selector) => page.locator(selector).first().click();
+    await click("[data-action=add]");
+    await page.fill("[name=title]", "Test <task>");
+    const pick = (key) => click('[data-pick="' + key + '"]');
+    const checkPicker = async (name) => {
+      await page.evaluate(() => document.fonts.ready);
+      assert(
+        await page
+          .locator(".schedulePicker")
+          .evaluate((el) => el.scrollWidth <= el.clientWidth),
+      );
+      await page.screenshot({
+        path: "screenshots/" + name + width + ".png",
+        animations: "disabled",
+      });
+    };
+    const field = (key) =>
+      page.locator("dialog [name=" + key + "]").inputValue();
+    const original = await field("date");
+    await click("[data-schedule=date]");
+    await pick("next");
+    await pick("months");
+    await pick("next");
+    await click(".monthGrid button");
+    await click(".dayGrid button:not(.outside)");
+    await page.keyboard.press("Escape");
+    assert.equal(await field("date"), original);
+    assert(await page.locator("dialog form").isVisible());
+    await click("[data-schedule=time]");
+    await pick("quick1");
+    await pick("at13");
+    assert.equal(
+      await page.locator("[data-pick=pm]").getAttribute("aria-pressed"),
+      "true",
+    );
+    await checkPicker("schedule");
+    await page.fill("[data-unit=minute]", "65");
+    await pick("apply");
+    assert(await page.locator(".clockError").isVisible());
+    await page.fill("[data-unit=minute]", "37");
+    await pick("apply");
+    assert.notEqual(await field("date"), original);
+    assert.equal(await field("time"), "13:37");
+    await click("[data-schedule=date]");
+    await pick("quick0");
+    await pick("apply");
+    assert.equal(await field("date"), original);
+    await click("dialog .primary");
+    await page.reload();
+    const task = page.locator("article").filter({ hasText: "Test <task>" });
+    const scene = await page.locator(".hero>svg").elementHandle();
+    await task.locator(".circle").click();
+    assert(await scene.evaluate((el) => el.isConnected));
+    assert(await task.evaluate((el) => el.classList.contains("done")));
+    await task.locator(".title").click();
+    assert.equal(await field("time"), "13:37");
+    await page.fill("[name=title]", "Changed");
+    await click("dialog .primary");
+    await click("article.done [data-action=actions]");
+    await click("[data-action=delete]");
+    await click("#toast button");
+    await page
+      .locator("article")
+      .getByText("Changed", { exact: true })
+      .waitFor();
+    if (width < 800) await click("header button");
+    await click("[data-action=settings]");
+    await click("[data-action=samples]");
+    await click("dialog .primary");
+    assert.equal(await page.locator("article").count(), 1);
+    const summary = async (expected) =>
+      assert.equal(await page.locator(".summary").innerText(), expected);
+    const submit = () => click("dialog .primary");
+    const theme = () => page.locator("html").getAttribute("data-theme");
+    assert.equal(await theme(), "dark");
+    const lang = () =>
+      click((width < 800 ? "header" : "aside") + " [data-action=language]");
+    await lang();
+    await page.reload();
+    await page.getByRole("heading", { name: "امروز" }).waitFor();
+    assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: "screenshots/fa" + width + ".png",
+      fullPage: true,
+    });
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await click("article .title");
+    await click("[data-schedule=date]");
+    await checkPicker("calendarFa");
+    await pick("next");
+    await pick("prev");
+    await page.fill("[data-unit=hour]", "۲۳");
+    await page.fill("[data-unit=minute]", "۵۹");
+    await pick("minuteUp");
+    await pick("apply");
+    assert.equal(await field("time"), "00:00");
+    assert.equal(await field("date"), original);
+    await click("[data-schedule=time]");
+    await pick("timeToggle");
+    await pick("apply");
+    assert.equal(await field("time"), "");
+    await click("dialog [data-action=close]");
+    await click(".newGoal");
+    await page.fill("dialog [name=name]", "آزمون زبان");
+    await submit();
+    assert(await page.locator("#timeError").isVisible());
+    await page.screenshot({ path: "screenshots/error" + width + ".png" });
+    await page.fill("[name=minutes]", "۱۵");
+    assert(await page.locator("#timeError").isHidden());
+    await submit();
+    await summary("۰ دقیقه / ۱۵ دقیقه");
+    await click("[data-action=goalEdit]");
+    await click("[data-action=removeGoal]");
+    await submit();
+    await lang();
+    assert.equal(
+      await page
+        .locator(".sun")
+        .evaluate((el) => getComputedStyle(el).animationName),
+      "drift",
+    );
+    assert.equal(
+      await page
+        .locator(".stars circle")
+        .first()
+        .evaluate((el) => getComputedStyle(el).animationName),
+      "twinkle",
+    );
+    assert.equal(
+      await page
+        .locator(".meteor")
+        .evaluate((el) => getComputedStyle(el).animationName),
+      "shoot",
+    );
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(
+      await page
+        .locator(".hero")
+        .evaluate((el) => el.getAnimations({ subtree: true }).length),
+      0,
+    );
+    await click(".newGoal");
+    assert.equal(
+      await page.locator("[name=name]").getAttribute("placeholder"),
+      "Your Goal",
+    );
+    await page.fill("[name=name]", "TOEFL exam");
+    await page.fill("[name=hours]", "300");
+    await submit();
+    await summary("0m / 300h");
+    await click("[data-action=add]");
+    await page.fill("[name=title]", "Reading Practice");
+    await submit();
+    assert(await page.locator("#timeError").isVisible());
+    await page.fill("[name=hours]", "1");
+    await submit();
+    await summary("0m / 300h");
+    await click(".circle");
+    await summary("1h / 300h");
+    await click(".title");
+    await page.fill("[name=minutes]", "30");
+    await submit();
+    await summary("1h 30m / 300h");
+    await click(".circle");
+    await summary("0m / 300h");
+    await click(".circle");
+    await click("[data-action=add]");
+    await page.fill("[name=title]", "Listening");
+    await page.fill("[name=minutes]", "90");
+    await submit();
+    await click(".circle");
+    await summary("3h / 300h");
+    await page.screenshot({
+      path: "screenshots/goal" + width + ".png",
+      fullPage: true,
+    });
+    await click("[data-action=actions]");
+    await click("[data-action=delete]");
+    await summary("1h 30m / 300h");
+    await click("#toast button");
+    await summary("3h / 300h");
+    await click(".title");
+    await page.selectOption("[name=goal]", "");
+    await submit();
+    const sidebar = async () => {
+      if (width < 800) await click("header button");
+    };
+    await sidebar();
+    await click(".goal");
+    await summary("1h 30m / 300h");
+    await click(
+      width < 800 ? "header [data-action=theme]" : "aside [data-action=theme]",
+    );
+    await page.reload();
+    await page.waitForSelector("article");
+    assert.equal(await theme(), "light");
+    await sidebar();
+    await click(".goal");
+    await summary("1h 30m / 300h");
+    await click("[data-action=goalEdit]");
+    await click("[data-action=removeGoal]");
+    await submit();
+    assert.equal(await page.locator("article").count(), 3);
+    assert.equal(await page.locator("aside [data-watch]").count(), 0);
+    assert.equal(await page.locator(".watchDisplay").count(), 0);
+    const watchClick = (
+      action,
+      container = action === "open" ? ".tools" : "dialog",
+    ) => click(container + " [data-watch=" + action + "]");
+    const start = Date.now();
+    await page.clock.setFixedTime(new Date(start));
+    await watchClick("open");
+    await watchClick("toggle");
+    await page.clock.setFixedTime(new Date(start + 12500));
+    await watchClick("lap");
+    await page.keyboard.press("Escape");
+    assert(await page.locator(".watchDisplay").isHidden());
+    await page.reload();
+    await page.waitForSelector("article");
+    assert.equal(await page.locator(".watchDisplay").count(), 0);
+    await page.clock.setFixedTime(new Date(start + 61230));
+    await watchClick("open");
+    await page.keyboard.press("l");
+    await page.keyboard.press("Space");
+    assert.equal(
+      await page.locator("dialog .watchDisplay").innerText(),
+      "00:01:01.23",
+    );
+    assert.equal(await page.locator("dialog tbody tr").count(), 2);
+    assert.equal(
+      await page.locator("dialog .worst td").nth(1).innerText(),
+      "00:00:48.73",
+    );
+    await page.screenshot({ path: "screenshots/watch" + width + ".png" });
+    const download = page.waitForEvent("download");
+    await watchClick("export", "dialog");
+    assert.equal((await download).suggestedFilename(), "dayridge-laps.csv");
+    await page.clock.setFixedTime(new Date(start + 120000));
+    await watchClick("toggle", "dialog");
+    await page.clock.setFixedTime(new Date(start + 180000));
+    await watchClick("toggle", "dialog");
+    assert.equal(
+      await page.locator("dialog .watchDisplay").innerText(),
+      "00:02:01.23",
+    );
+    await watchClick("log", "dialog");
+    await page.fill("dialog [name=title]", "Session");
+    await submit();
+    const session = page.locator("article").filter({ hasText: "Session" });
+    await session.getByText("2m").waitFor();
+    await watchClick("open");
+    await watchClick("toggle");
+    await page.clock.setFixedTime(new Date(start + 240000));
+    await watchClick("toggle");
+    await watchClick("log");
+    await page.selectOption(
+      "[name=task]",
+      await session.getAttribute("data-id"),
+    );
+    await submit();
+    await session.getByText("3m").waitFor();
+    await watchClick("open");
+    await watchClick("toggle");
+    await page.clock.setFixedTime(new Date(start + 243000));
+    await watchClick("toggle");
+    await watchClick("reset");
+    await submit();
+    await watchClick("open");
+    assert.equal(
+      await page.locator("dialog .watchDisplay").innerText(),
+      "00:00:00.00",
+    );
+    await page.keyboard.press("Escape");
+    await click(".newGoal");
+    await page.fill("dialog [name=name]", "Study");
+    await page.fill("[name=hours]", "10");
+    await submit();
+    await click("[data-action=add]");
+    await page.fill("[name=title]", "Focus task");
+    await page.fill("[name=hours]", "1");
+    await submit();
+    const linked = await page
+      .locator("article")
+      .first()
+      .getAttribute("data-id");
+    const pomo = (k) => click("[data-pomo=" + k + "]");
+    const advance = async (seconds) =>
+      page.clock.setFixedTime(new Date(start + 243000 + seconds * 1000));
+    await pomo("open");
+    await page.selectOption("#pomoTask", linked);
+    await page.fill("#pomo-focus", "0");
+    await pomo("toggle");
+    assert(await page.locator("#pomo-focus[aria-invalid=true]").isVisible());
+    await page.fill("#pomo-focus", "2");
+    await page.fill("#pomo-break", "1");
+    await page.screenshot({ path: "screenshots/pomo" + width + ".png" });
+    await pomo("toggle");
+    await advance(30);
+    await pomo("toggle");
+    assert.equal(await page.locator(".dial [role=timer]").innerText(), "01:30");
+    await advance(90);
+    await pomo("toggle");
+    await page.keyboard.press("Escape");
+    await page.reload();
+    await page.waitForSelector("article");
+    await advance(181);
+    await pomo("open");
+    await page.locator(".pomo.rest").waitFor();
+    assert.equal(await page.locator("#pomoTask").inputValue(), linked);
+    await pomo("toggle");
+    await advance(243);
+    await page.locator(".pomo:not(.rest)").waitFor();
+    await page.keyboard.press("Escape");
+    await sidebar();
+    await click(".goal");
+    await summary("2m / 10h");
+    await click(".circle");
+    await summary("1h / 10h");
+    await click(".circle");
+    await summary("2m / 10h");
+    await pomo("open");
+    await pomo("toggle");
+    await advance(312);
+    await page.locator("[data-pomo=finish]:enabled").waitFor();
+    await pomo("finish");
+    await submit();
+    await page.keyboard.press("Escape");
+    await summary("3m / 10h");
+    // Observe real Web Audio nodes without changing the app's audio routing.
+    await page.addInitScript(() => {
+      window.pings = [];
+      const start = OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start = function (...args) {
+        window.pings.push(this.frequency.value);
+        return start.apply(this, args);
+      };
+    });
+    await page.reload();
+    await pomo("open");
+    const option = (key) => page.locator('[data-option="' + key + '"]');
+    const sound = option("sound"),
+      auto = option("autoStart");
+    const pings = () => page.evaluate(() => window.pings);
+    assert.equal(await sound.getAttribute("aria-checked"), "true");
+    assert.equal(await auto.getAttribute("aria-checked"), "false");
+    await pomo("preview");
+    assert.equal((await pings()).length, 3);
+    await auto.click();
+    await pomo("focus");
+    await pomo("toggle");
+    await advance(432);
+    await page.locator(".pomo.rest").waitFor();
+    assert.equal(await page.locator("[data-pomo=toggle]").innerText(), "Pause");
+    assert.equal((await pings())[3], 740);
+    await advance(492);
+    await page.locator(".pomo:not(.rest)").waitFor();
+    assert.equal((await pings())[6], 988);
+    assert.equal(await page.locator("[data-pomo=toggle]").innerText(), "Pause");
+    await sound.click();
+    await page.keyboard.press("Escape");
+    await page.reload();
+    await pomo("open");
+    assert.equal(await sound.getAttribute("aria-checked"), "false");
+    assert.equal(await auto.getAttribute("aria-checked"), "true");
+    await advance(612);
+    await page.locator(".pomo.rest").waitFor();
+    assert.equal((await pings()).length, 0);
+    await auto.click();
+    await advance(672);
+    await page.locator(".pomo:not(.rest)").waitFor();
+    assert.equal(
+      await page.locator("[data-pomo=toggle]").innerText(),
+      "Start focus",
+    );
+    assert.equal((await pings()).length, 0);
+    await page.keyboard.press("Escape");
+    await sidebar();
+    await click(".goal");
+    await summary("7m / 10h");
+    await sidebar();
+    await click("aside [data-action=goal]");
+    await page.fill("dialog [name=name]", "   ");
+    await submit();
+    assert(await page.locator("#nameHint").isVisible());
+    await page.fill("dialog [name=name]", "Exercise");
+    assert(await page.locator("#nameHint").isHidden());
+    await click("[value=daily]");
+    await page.fill("[name=days]", "50");
+    await submit();
+    await summary("0 / 50 days");
+    const checkIn = page.locator("[data-action=checkDay]");
+    await checkIn.click();
+    await summary("1 / 50 days");
+    assert(await checkIn.isDisabled());
+    await checkIn.dispatchEvent("click");
+    await summary("1 / 50 days");
+    await page.reload();
+    await checkIn.waitFor();
+    assert(await checkIn.isDisabled());
+    const streaks = async (current, longest) =>
+      assert.deepEqual(
+        await page.locator(".streaks strong").allTextContents(),
+        [current, longest],
+      );
+    await advance(86400);
+    await page.reload();
+    await click(".dailyTitle");
+    await streaks("1 day", "1 day");
+    await checkIn.click();
+    await streaks("2 days", "2 days");
+    await advance(3 * 86400);
+    await page.reload();
+    await click(".dailyTitle");
+    await summary("2 / 50 days");
+    await streaks("0 days", "2 days");
+    await checkIn.click();
+    await streaks("1 day", "2 days");
+    await summary("3 / 50 days");
+    assert(await page.locator(".goalGrid .checked[aria-current]").isVisible());
+    await click('[data-step="-1"]');
+    assert.equal(await page.locator(".goalGrid [aria-current]").count(), 0);
+    await click('[data-step="0"]');
+    assert.equal(await page.locator(".history span").count(), 3);
+    await click("[data-action=goalEdit]");
+    await page.fill("[name=days]", "3");
+    await submit();
+    await summary("3 / 3 days · Goal reached");
+    assert(await checkIn.isDisabled());
+    await page.screenshot({ path: "screenshots/daily" + width + ".png" });
+    const originalProfile = await page.evaluate(() =>
+      localStorage.getItem("dayridge-v1"),
+    );
+    await sidebar();
+    await click("[data-action=profiles]");
+    await page.fill("[name=profile]", "Second planner");
+    await submit();
+    await page.waitForSelector(".empty");
+    assert.equal(await page.locator("article").count(), 0);
+    await click("[data-action=add]");
+    await page.fill("[name=title]", "Only in second planner");
+    await submit();
+    await page.reload();
+    await page.getByText("Only in second planner").waitFor();
+    await sidebar();
+    await click("[data-action=profiles]");
+    await click('[data-action=switchProfile][data-id=""]');
+    await page.waitForSelector(".dailyTitle");
+    assert.equal(await page.getByText("Only in second planner").count(), 0);
+    assert.equal(
+      await page.evaluate(() => localStorage.getItem("dayridge-v1")),
+      originalProfile,
+    );
+    console.log(width, "passed");
+    await page.close();
+  }
+  const small = await browser.newPage({
+    viewport: { width: 360, height: 640 },
+    timezoneId: "Asia/Tehran",
+  });
+  small.setDefaultTimeout(3000);
+  await small.clock.setFixedTime(new Date("2024-02-28T12:00:00Z"));
+  await small.goto(server.resolvedUrls.local[0]);
+  const tap = (selector) => small.locator(selector).click();
+  await tap("header [data-action=theme]");
+  await tap("[data-action=add]");
+  await tap("[data-schedule=date]");
+  await small.keyboard.press("ArrowRight");
+  await small.keyboard.press("Enter");
+  await tap("[data-pick=apply]");
+  assert.equal(await small.locator("[name=date]").inputValue(), "2024-02-29");
+  await tap("[data-schedule=time]");
+  await tap("[data-pick=at19]");
+  await small.screenshot({
+    path: "screenshots/light.png",
+    animations: "disabled",
+  });
+  await tap("[data-pick=apply]");
+  await tap("dialog form .top [data-action=close]");
+  await small.clock.setFixedTime(new Date("2024-03-19T12:00:00Z"));
+  await tap("header [data-action=language]");
+  await tap("[data-action=add]");
+  await tap("[data-schedule=date]");
+  await tap("[data-pick=next]");
+  assert.equal(
+    await small.locator('[data-date="2024-03-20"]').innerText(),
+    "۱",
+  );
+  await tap('[data-date="2024-03-20"]');
+  await tap("[data-pick=apply]");
+  assert.equal(await small.locator("[name=date]").inputValue(), "2024-03-20");
+  await tap("dialog form .top [data-action=close]");
+  await tap("header [data-action=theme]");
+  await tap("[data-pomo=open]");
+  await small.fill("#pomo-focus", "۱۵");
+  await small.fill("#pomo-break", "۳");
+  assert.equal(await small.locator(".dial [role=timer]").innerText(), "۱۵:۰۰");
+  await small.screenshot({ path: "screenshots/pomoFa.png" });
+  await tap("[data-pomo=toggle]");
+  await tap("[data-pomo=reset]");
+  await tap("dialog .primary");
+  await tap("[data-pomo=break]");
+  assert.equal(await small.locator(".dial [role=timer]").innerText(), "۰۳:۰۰");
+  await small.close();
+  console.log("Leap day and Nowruz passed");
+} finally {
+  await browser?.close();
+  server.httpServer.close();
+}

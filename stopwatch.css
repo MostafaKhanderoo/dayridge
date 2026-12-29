@@ -1,0 +1,202 @@
+.watch {
+  --accent: #7053de;
+  --watch-bg: #f1eeff;
+  --rim: #e1dcfa;
+  background: var(--watch-bg);
+  border: 1px solid var(--rim);
+  border-radius: 15px;
+  margin: 0 3px 14px;
+  padding: 12px;
+  font-size: 13px;
+}
+[data-theme="dark"] .watch {
+  --watch-bg: #222139;
+  --accent: #baaaff;
+  --rim: #393657;
+}
+.lapHead,
+.watchButtons,
+.watch-log,
+.shortcuts,
+.currentLap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+}
+.watchDisplay,
+.liveSplit,
+.watch table,
+.sessionTime {
+  font-family: "Inter Variable", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.watchDisplay {
+  font-weight: 590;
+  text-align: center;
+  letter-spacing: -0.7px;
+  font-size: clamp(23px, 2vw, 29px);
+  margin: 10px 0 12px;
+}
+.watchDisplay small {
+  color: var(--accent);
+  font-size: 0.72em;
+}
+.watchButtons button,
+.watch-log {
+  height: 33px;
+  border: 1px solid var(--rim);
+  border-radius: 9px;
+  min-width: 32px;
+  gap: 5px;
+  font-weight: 560;
+  font-size: 12px;
+}
+.watchButtons button:not(:disabled):hover,
+.watch-log:hover {
+  border-color: var(--accent);
+}
+.watch button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.watch-toggle {
+  background: #7154e5;
+  flex: 1;
+  color: white;
+  border: 0 !important;
+}
+.watch-toggle:hover {
+  background: #5e43cc;
+  color: white;
+}
+.watch-log {
+  margin-top: 9px;
+  color: var(--accent);
+}
+.currentLap {
+  justify-content: space-between;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.watch.large {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.large .watchDisplay {
+  font-size: clamp(36px, 10vw, 56px);
+  font-weight: 550;
+  margin: 24px 0 4px;
+  letter-spacing: -1.5px;
+}
+.currentLap {
+  justify-content: center;
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+.large .watchButtons button,
+.large .watch-log {
+  height: 42px;
+  flex: 1;
+  font-size: 14px;
+}
+.large .watch-log {
+  background: var(--watch-bg);
+}
+.lapHead {
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 24px 0 10px;
+}
+.watch-export {
+  font-size: 12px;
+  color: var(--accent);
+}
+.lapScroll {
+  max-height: 30vh;
+  overflow: auto;
+}
+.watch table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+}
+.watch td,
+.watch th {
+  padding: 9px 3px;
+  border-bottom: 1px solid var(--line);
+}
+.watch th {
+  color: var(--muted);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: var(--watch-bg);
+}
+.watch .best {
+  color: #087759;
+}
+.watch .worst {
+  color: #ba4056;
+}
+[data-theme="dark"] .best {
+  color: #64e4be;
+}
+[data-theme="dark"] .worst {
+  color: #ff93a5;
+}
+.shortcuts {
+  justify-content: center;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.shortcuts kbd {
+  margin: 0;
+}
+.sessionTime {
+  color: var(--purple);
+  font-size: 27px;
+  font-weight: 600;
+}
+.sessionTotals {
+  margin: 10px 0 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.sessionTotals strong {
+  display: block;
+}
+@media (max-width: 410px) {
+  .tools b {
+    display: none;
+  }
+  .tools .primary {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 350px) {
+  .tools .icon,
+  .tools .sort {
+    width: 32px;
+  }
+  .tools h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 420px) {
+  .large .watchButtons button {
+    font-size: 12px;
+  }
+  .watch table {
+    font-size: 12px;
+  }
+  .shortcuts {
+    display: none;
+  }
+}

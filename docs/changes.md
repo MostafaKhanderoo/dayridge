@@ -1,0 +1,53 @@
+# Dayridge change history
+
+## 2026-12-29 · Local profiles and public distribution
+
+- Added [profiles](profiles.md) to app.js, storage.js, persian.js and style.css. Default keeps the original keys. Additional planners have isolated tasks, goals and timers. Windows/Dayridge.cs now accepts scoped filenames and keeps their backups separate. The rebuilt Windows installer passed the isolated recovery test and import checks.
+- Added the [Android wrapper](android.md), manifest, launcher vector and signing build under android/. Planner and stopwatch exports use the Android picker. The signed APK passed apksigner verification and Chrome loaded its extracted assets and exercised a simulated export bridge. Native installation and the document picker remain unverified. The Android 13 image lacked a kernel and the Android 11 emulator needed more free disk space.
+- Extended test.mjs to verify profile creation, persistence and exact preservation of the original planner. Both browser widths, leap day and Nowruz passed. Updated the section guides, README downloads and .gitignore. Created the public [GitHub repository](https://github.com/MostafaKhanderoo/dayridge) for source and [release assets](publishing.md). Signing material and personal records stay local.
+
+## 2026-12-29 · Windows installer and data recovery
+
+Added [Windows x64 packaging](windows.md) in windows/Setup.cs, Dayridge.cs and build.ps1. The installer separates program versions from data. Updated .gitignore and the root README. Added [storage](storage.md) validation through storage.js, app.js and stopwatch.js so unreadable records stop loading instead of silently resetting. Windows adds confirmed planner replacement, rolling backups and a recovery picker. Updated the index, development, stopwatch and publishing guides.
+
+The local build and temporary installer test passed, including a task edit, reload, damaged-file protection and exact recovery. windows/import-test.mjs passed rejected, cancelled and confirmed import cases with a simulated bridge. Browser tests passed at 1280 and 390 pixels, leap day and Nowruz. The unsigned installer has not been published or run against personal data. Real account installation and transfer remain user steps.
+
+## 2026-12-28 · Local preview recovery
+
+The local address refused connections. Restarted Vite with the existing build on the original port and documented [restart steps](development.md). HTTP returned 200 and a clean Chrome session rendered Today with seven example tasks. No application code or user records changed. The preview depends on the local server process staying active.
+
+[Feature guides](README.md) · [How to document changes](../AGENTS.md)
+
+## Initial web implementation in Git
+
+These commit IDs identify the original changes in chronological order. Linked guides describe current behavior.
+
+| Commit | Change |
+| --- | --- |
+| `f647dde` | Built [responsive task views and lists](tasks.md), [local storage](storage.md) and the [web build](development.md). |
+| `e611e10` | Added [time goals](time-goals.md) with completion credit and made dark mode the default. |
+| `9abf858` | Added [sky animation](landscape.md), [language and theme controls](appearance.md) and [duration guidance](validation.md). |
+| `f91f527` | Introduced the [stopwatch](stopwatch.md) in the sidebar with persistent timing, laps, CSV and task logging. |
+| `d040f10` | Added a [bilingual calendar and time picker](scheduling.md). |
+| `5261a98` | Moved the stopwatch to an on-demand toolbar dialog. Running sessions continue when hidden. |
+| `cb72af4` | Added [Pomodoro](pomodoro.md) and immediate linked focus credit without counting those minutes twice on completion. |
+| `989e6f5` | Added phase chimes, preview and optional automatic switching to the next interval. |
+
+## 2026-12-28 · Local changes documented after 989e6f5
+
+This is the inventory date. These changes were present locally when the guides were written.
+
+- **[Landscape](landscape.md)** — Added intermittent foreground rustling to the existing sky animation. Updated landscape.js, style.css and test.mjs to handle motion preferences and visibility.
+- **[Daily goals](daily-goals.md)** — Added day targets alongside time targets, local date history, duplicate protection and completion controls. Changed app.js, persian.js, style.css, test.mjs and README.md. Existing time goals keep their calculations.
+- **[Calendar and streaks](streaks.md)** — Added a monthly view and current and longest runs to the history. Shared calendar arithmetic with scheduling in schedule.js. Updated app.js, style.css, persian.js, test.mjs and README.md. No stored history rewrite is needed.
+- **[Validation](validation.md)** — Replaced generic missing-name feedback with localized prompts and examples in app.js, persian.js and style.css. Added whitespace and correction checks in test.mjs.
+
+The preceding web verification passed at 1280 and 390 pixels and covered leap day and Nowruz. These results refer to the local web build. [Publication](publishing.md) remains unverified.
+
+## 2026-12-28 · Documentation
+
+Expanded the single project overview into [section guides](README.md) under docs, added this history and linked them from the root README. Added [AGENTS.md](../AGENTS.md) to require matching documentation with future changes. No runtime or stored data changes. All 114 local links across 17 Markdown files resolved and whitespace checks passed. Browser tests were not repeated for this documentation-only change.
+
+## 2026-12-29 · Public source snapshot
+
+Moved the optional Pages workflow to [a sample](pages.yml) for public distribution because automation permission was unavailable. The [publishing guide](publishing.md) explains activation. Release builds and their checks are unchanged. Git history prior to this snapshot remains local.
