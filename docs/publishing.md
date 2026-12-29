@@ -1,5 +1,9 @@
 # GitHub Pages and platform status
 
+## Release status
+
+[Dayridge 1.0.0](https://github.com/MostafaKhanderoo/dayridge/releases/tag/v1.0.0) is public. Both README downloads were verified against the tested files. The original development checkout keeps full history on local main. Its **codex/public** branch tracks GitHub main and contains the release snapshot with an inactive workflow example. Apply future reviewed changes to that branch before pushing to origin main. Avoid force-pushing the independent development history. No Pages site was deployed.
+
 [All guides](README.md) · [Change history](changes.md)
 
 The [Windows x64 installer](windows.md) and [Android APK](android.md) ship as release assets. The two download links at the top of the project README resolve against the latest stable GitHub release. Attach Dayridge-Setup-x64.exe and Dayridge.apk under these exact names. Verify public downloads against the SHA-256 hashes of the tested files. Keep the signing key, browser records, personal exports and build intermediates private.

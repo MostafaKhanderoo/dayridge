@@ -1,5 +1,9 @@
 # Dayridge change history
 
+## 2026-12-29 · Release verification
+
+Published [v1.0.0](https://github.com/MostafaKhanderoo/dayridge/releases/tag/v1.0.0) from snapshot 100f017. GitHub reported a public repository and a stable, published release. Both top-of-README URLs downloaded anonymously and matched the original SHA-256 values in the release notes. The public snapshot contains an inactive Pages example because the GitHub session lacked workflow permission. No Pages site was deployed. See [publishing](publishing.md) for branch details. This verification update changes documentation only.
+
 ## 2026-12-29 · Local profiles and public distribution
 
 - Added [profiles](profiles.md) to app.js, storage.js, persian.js and style.css. Default keeps the original keys. Additional planners have isolated tasks, goals and timers. Windows/Dayridge.cs now accepts scoped filenames and keeps their backups separate. The rebuilt Windows installer passed the isolated recovery test and import checks.
