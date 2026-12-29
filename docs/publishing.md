@@ -6,7 +6,7 @@
 
 [All guides](README.md) · [Change history](changes.md)
 
-The [Windows x64 installer](windows.md) and [Android APK](android.md) ship as release assets. The two download links at the top of the project README resolve against the latest stable GitHub release. Attach Dayridge-Setup-x64.exe and Dayridge.apk under these exact names. Verify public downloads against the SHA-256 hashes of the tested files. Keep the signing key, browser records, personal exports and build intermediates private.
+The [Windows x64 installer](windows.md) and [Android APK](android.md) ship as release assets. The two download links in the Downloads section at the bottom of the project README resolve against the latest stable GitHub release. Attach Dayridge-Setup-x64.exe and Dayridge.apk under these exact names. Verify public downloads against the SHA-256 hashes of the tested files. Keep the signing key, browser records, personal exports and build intermediates private.
 
 The Pages workflow publishes only the web build. Each installation uses [local profiles](profiles.md) with no server account. Publishing source code does not upload those records.
 

@@ -1,5 +1,9 @@
 # Dayridge change history
 
+## 2026-12-29 · GitHub overview
+
+Shortened the [README](../README.md), replaced docs/today.png with a current sample planner screenshot and moved both installer links to a Downloads table at the bottom. The [publishing guide](publishing.md) now reflects that placement. Relative links and whitespace checks passed. The release filenames and destinations are unchanged.
+
 ## 2026-12-29 · Sidebar labels
 
 Removed the conflicting footer direction in web/style.css so the profile name and Settings have separate rows. Added a layout check in tests/planner.mjs. The build, desktop and mobile tests, leap day and Nowruz checks passed. The [appearance guide](appearance.md) describes the layout. Existing release binaries remain unchanged.
