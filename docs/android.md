@@ -6,6 +6,8 @@ Install Dayridge.apk on Android 10 or later with an up-to-date Android System We
 
 ## Save your work
 
+Version 1.0.1 (version code 2) includes the [sidebar update](appearance.md). Install over 1.0.0 using the existing signing identity to retain local profiles.
+
 Planner data lives in the app's WebView storage. Export each profile from Settings using the Android document picker. Export laps separately as CSV. There is no Android JSON restore interface or cloud sync. Clearing app storage or uninstalling removes local records. For updates, install a newer APK with the same package name and signing key over the existing installation. Do not uninstall to work around an update error.
 
 ## Build and verification

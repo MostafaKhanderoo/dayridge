@@ -15,6 +15,8 @@ These are the Default profile keys. [Additional profiles](profiles.md) use the s
 
 ## Export and checks
 
+On [iPhone](iphone.md) open the installed Home Screen icon before creating records. Its local storage can differ from Safari. The offline cache contains app assets only. It does not back up tasks.
+
 Use **Settings → Export tasks, goals and lists** to download `dayridge-YYYY-MM-DD.json`. This is a readable copy of the planner database. Treat it as private because it can contain personal notes. Export laps from the [stopwatch](stopwatch.md) before saving or resetting.
 
 In a temporary profile, create a goal, check in, change theme and reload. Compare the JSON with the visible records. Confirm the separate stopwatch session is absent from JSON. Never clear a real profile to test first launch.

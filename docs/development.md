@@ -49,6 +49,8 @@ Expect exit code zero. Self-test uses temporary installation, shortcut and profi
 
 ### Web checks
 
+The build also runs [offline.mjs](../web/offline.mjs) to produce dist/sw.js from the final asset names. After Pages deployment run `node tests/iphone.mjs` to check the live URL, standalone manifest, sidebar and offline reload in an isolated Chrome session with iPhone dimensions. Physical iOS installation requires a separate device check.
+
 ```sh
 npm run build
 npm test

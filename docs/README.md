@@ -24,6 +24,7 @@
 ## Data and delivery
 
 - [Local profiles](profiles.md)
+- [iPhone installation and offline use](iphone.md)
 - [Windows installation and recovery](windows.md)
 - [Android installation and updates](android.md)
 - [Local data and exports](storage.md)

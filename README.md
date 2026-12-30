@@ -1,6 +1,6 @@
 # Dayridge
 
-Dayridge is a daily planner for Windows, Android and the web. Organize tasks, track goals in hours or days, and focus with a Pomodoro timer or stopwatch. The app supports English and فارسی.
+Dayridge is a daily planner for iPhone, Windows, Android and the web. Organize tasks, track goals in hours or days, and focus with a Pomodoro timer or stopwatch. The app supports English and فارسی.
 
 ![Dayridge in dark mode showing today’s tasks and progress](docs/today.png)
 
@@ -16,6 +16,7 @@ Dayridge is a daily planner for Windows, Android and the web. Organize tasks, tr
 
 | Platform | Requirements | Latest version |
 | --- | --- | --- |
+| [iPhone](docs/iphone.md) | Safari → Share → Add to Home Screen | [Open Dayridge](https://mostafakhanderoo.github.io/dayridge/) |
 | [Windows x64](docs/windows.md) | Microsoft Edge WebView2 | [Download installer (.exe)](https://github.com/MostafaKhanderoo/dayridge/releases/latest/download/Dayridge-Setup-x64.exe) |
 | [Android](docs/android.md) | Android 10 or later | [Download app (.apk)](https://github.com/MostafaKhanderoo/dayridge/releases/latest/download/Dayridge.apk) |
 

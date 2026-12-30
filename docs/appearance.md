@@ -6,7 +6,7 @@ Dark mode is the initial default. Use **Light Mode** or **Dark Mode** and **فا
 
 ## Interface
 
-The profile picker and Settings occupy separate rows at the bottom of the sidebar. Check that the Settings label stays on one line when viewing the default profile.
+The sidebar footer uses a single-column grid. The tinted profile row has a directional arrow and truncates long names. Settings has its own full-width button below. Check both rows in the drawer and desktop sidebar. Verify the arrow reverses in Persian, the name stays within its row and Settings fits on one line.
 
 The desktop sidebar becomes a drawer on small screens. The progress banner uses a [landscape](landscape.md) behind the view title and progress. Timer icons keep their dialogs out of the way until opened.
 

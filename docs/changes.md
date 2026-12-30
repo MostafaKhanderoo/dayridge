@@ -1,5 +1,13 @@
 # Dayridge change history
 
+## 2026-12-31 · iPhone and sidebar update
+
+The [sidebar](appearance.md) now gives the active profile a tinted full-width row with a directional arrow. Settings sits underneath with an aligned icon. Updated web/app.js, web/style.css and docs/today.png. Rebuilt [Windows](windows.md) and [Android](android.md) to replace the older cramped layout. The Android manifest now uses version code 2 with the same signing certificate. No planner migration is required.
+
+Added [iPhone Home Screen support](iphone.md) via web/index.html, web/public/manifest.webmanifest, dayridge.png, web/offline.mjs and service worker registration in web/app.js. Updated package metadata, README, documentation index, storage, development and [publishing](publishing.md) instructions. Pushed the static site to gh-pages. Installation uses Safari and has no weekly certificate renewal.
+
+The build, desktop and mobile planner tests, leap day, Nowruz, Windows recovery and imports, and Android signature checks passed. The local run of tests/iphone.mjs confirmed manifest loading, aligned icons and offline task persistence in Chrome. Physical iPhone and Android installation remain unverified. GitHub queued the new public site during an Actions slowdown.
+
 ## 2026-12-29 · GitHub overview
 
 Shortened the [README](../README.md), replaced docs/today.png with a current sample planner screenshot and moved both installer links to a Downloads table at the bottom. The [publishing guide](publishing.md) now reflects that placement. Relative links and whitespace checks passed. The release filenames and destinations are unchanged.

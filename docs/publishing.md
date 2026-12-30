@@ -2,7 +2,7 @@
 
 ## Release status
 
-[Dayridge 1.0.0](https://github.com/MostafaKhanderoo/dayridge/releases/tag/v1.0.0) is public. Both README downloads were verified against the tested files. The original development checkout keeps full history on local main. Its **codex/public** branch tracks GitHub main and contains the release snapshot with an inactive workflow example. Apply future reviewed changes to that branch before pushing to origin main. Avoid force-pushing the independent development history. No Pages site was deployed.
+[Dayridge 1.0.0](https://github.com/MostafaKhanderoo/dayridge/releases/tag/v1.0.0) is public. Both README downloads were verified against the tested files. The original development checkout keeps full history on local main. Its **codex/public** branch tracks GitHub main and contains the release snapshot with an inactive workflow example. Apply future reviewed changes to that branch before pushing to origin main. Avoid force-pushing the independent development history. The [iPhone and web app](https://mostafakhanderoo.github.io/dayridge/) uses the root of the gh-pages branch.
 
 [All guides](README.md) · [Change history](changes.md)
 
@@ -14,9 +14,9 @@ The Pages workflow publishes only the web build. Each installation uses [local p
 
 1. Confirm the intended GitHub repository and authenticated access. Check `git remote -v` before pushing. Keep this project separate from the older Bash project.
 2. Run the [build and tests](development.md). Review and commit the source and matching documentation. Push the reviewed revision to the intended repository.
-3. The snapshot includes a sample workflow in docs/pages.yml. To enable it, copy it into .github/workflows/pages.yml using a GitHub account with workflow permission. Choose **GitHub Actions** as the repository's Pages source. From Actions run **Publish web app** on main.
+3. Publish only the contents of dist/ and an empty .nojekyll file to gh-pages. Preserve its history. Wait for the Pages deployment to finish. Run node tests/iphone.mjs to check the published app.
 4. Verify the deployed URL, styles, icons, calendar and timer controls. Data from a local preview stays in its original browser origin. See [Local data](storage.md).
 
-[pages.yml](pages.yml) uses manual dispatch, Ubuntu and Node 22. It installs locked dependencies, builds, runs tests, uploads **dist/** and deploys to the github-pages environment. The workflow requests read access to contents and write access for Pages and identity tokens. Pushes alone do not trigger deployment.
+The inactive alternative [pages.yml](pages.yml) uses manual dispatch, Ubuntu and Node 22. It installs locked dependencies, builds, runs tests, uploads **dist/** and deploys to the github-pages environment. The workflow requests read access to contents and write access for Pages and identity tokens. Pushes alone do not trigger deployment.
 
-The [public source repository](https://github.com/MostafaKhanderoo/dayridge) uses main. [Releases](https://github.com/MostafaKhanderoo/dayridge/releases) are separate from optional Pages deployment.
+The [public source repository](https://github.com/MostafaKhanderoo/dayridge) uses main. [Releases](https://github.com/MostafaKhanderoo/dayridge/releases) are separate from Pages deployment.

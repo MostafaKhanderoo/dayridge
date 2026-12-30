@@ -574,7 +574,7 @@ function render() {
   <div class="lists">${tr("My lists")} ${button("list", "New list", Plus)}</div>
   ${db.lists.map((l) => nav(l.id, listName(l), `<i style="color:${l.color}">${icon(Hash, 19)}</i>`)).join("")}
   <button class="nav muted" data-action="list">${icon(Plus)}${tr("Add list")}</button>
-  <footer><button class="nav" data-action="profiles">${icon(Users)}<span>${escape(profiles().items.find((p) => p.id === active)?.name || tr("Default profile"))}</span></button><button class="nav" data-action="settings">${icon(Settings)}${tr("Settings")}</button></footer>`;
+  <footer><button class="nav" data-action="profiles" aria-haspopup="dialog">${icon(Users)}<span dir="auto">${escape(profiles().items.find((p) => p.id === active)?.name || tr("Default profile"))}</span>${icon(persian()?ChevronLeft:ChevronRight,16)}</button><button class="nav" data-action="settings" aria-haspopup="dialog">${icon(Settings)}${tr("Settings")}</button></footer>`;
   const tasks = db.tasks.filter(
     (t) => matches(t, view) && (!filter || t.list === filter),
   );
@@ -1038,3 +1038,7 @@ setInterval(() => {
 }, 30000);
 render();
 pomo.tick();
+
+if ("serviceWorker" in navigator && location.hostname.endsWith(".github.io")) {
+  navigator.serviceWorker.register("./sw.js").catch(console.warn);
+}
