@@ -1,0 +1,10 @@
+{
+  "name": "Dayridge",
+  "short_name": "Dayridge",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#181927",
+  "background_color": "#11121c",
+  "icons": [{"src":"dayridge.png","type":"image/png","sizes":"512x512"}]
+}
