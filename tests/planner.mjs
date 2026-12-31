@@ -24,8 +24,12 @@ try {
       ),
     );
     if (width === 1280) {
-      const profile = await page.locator("footer [data-action=profiles]").boundingBox();
-      const settings = await page.locator("footer [data-action=settings]").boundingBox();
+      const profile = await page
+        .locator("footer [data-action=profiles]")
+        .boundingBox();
+      const settings = await page
+        .locator("footer [data-action=settings]")
+        .boundingBox();
       assert(profile.y + profile.height <= settings.y + 1);
       assert(settings.height < 60, "Settings should fit on a single row");
       const sprigs = page.locator(".sprig");
@@ -53,6 +57,8 @@ try {
       await page.emulateMedia({ reducedMotion: "no-preference" });
     }
     const click = (selector) => page.locator(selector).first().click();
+    const activity = page.locator(".activityDay span");
+    assert.deepEqual(await activity.allTextContents(), Array(7).fill("0"));
     await click("[data-action=add]");
     await page.fill("[name=title]", "Test <task>");
     const pick = (key) => click('[data-pick="' + key + '"]');
@@ -103,6 +109,16 @@ try {
     await page.reload();
     const task = page.locator("article").filter({ hasText: "Test <task>" });
     const scene = await page.locator(".hero>svg").elementHandle();
+    await task.locator(".circle").click();
+    assert.equal(await activity.last().innerText(), "1");
+    await click(".activityDay[aria-current]");
+    assert.equal(
+      await page.locator(".activityLog bdi").innerText(),
+      "Test <task>",
+    );
+    await click("dialog [data-action=close]");
+    await task.locator(".circle").click();
+    assert.equal(await activity.last().innerText(), "0");
     await task.locator(".circle").click();
     assert(await scene.evaluate((el) => el.isConnected));
     assert(await task.evaluate((el) => el.classList.contains("done")));
@@ -494,6 +510,7 @@ try {
     await page.fill("[name=profile]", "Second planner");
     await submit();
     await page.waitForSelector(".empty");
+    assert.deepEqual(await activity.allTextContents(), Array(7).fill("0"));
     assert.equal(await page.locator("article").count(), 0);
     await click("[data-action=add]");
     await page.fill("[name=title]", "Only in second planner");
@@ -519,6 +536,42 @@ try {
   small.setDefaultTimeout(3000);
   await small.clock.setFixedTime(new Date("2024-02-28T12:00:00Z"));
   await small.goto(server.resolvedUrls.local[0]);
+  await small.evaluate(() => {
+    const db = JSON.parse(localStorage.getItem("dayridge-v1"));
+    db.goals = [
+      {
+        type: "daily",
+        name: "Daily walk",
+        target: 50,
+        id: "walk",
+        dates: ["2024-02-22", "2024-02-22", "2024-02-28", "2024-02-21"],
+      },
+    ];
+    db.tasks = Array.from({ length: 6 }, (_, i) => ({
+      id: "t" + i,
+      title: "Reading " + i,
+      done: true,
+      date: "2024-02-26",
+      ...(i === 0
+        ? {}
+        : { completedOn: i === 1 ? "2024-02-27" : "2024-02-28" }),
+    }));
+    localStorage.setItem("dayridge-v1", JSON.stringify(db));
+  });
+  await small.reload();
+  await small.waitForSelector(".activityDay");
+  assert.deepEqual(await small.locator(".activityDay span").allTextContents(), [
+    "1",
+    "0",
+    "0",
+    "0",
+    "≈1",
+    "1",
+    "5",
+  ]);
+  await small.screenshot({ path: "screenshots/week.png" });
+  await small.evaluate(() => localStorage.removeItem("dayridge-v1"));
+  await small.reload();
   const tap = (selector) => small.locator(selector).click();
   await tap("header [data-action=theme]");
   await tap("[data-action=add]");

@@ -479,7 +479,7 @@ function logSession(ms, stamp, consume) {
       task.title = taskName(task);
       task.sample = false;
       task.duration = minutes + (data.mode === "add" ? task.duration || 0 : 0);
-      task.done = !!data.complete;
+      setCompletion(task, !!data.complete);
       if (task.focusMinutes)
         task.focusMinutes = Math.min(task.focusMinutes, task.duration);
       const original = db.tasks;
@@ -553,6 +553,88 @@ window.addEventListener("storage", (event) => {
   render();
   if (changed && pomo.visible()) pomo.open();
 });
+function setCompletion(task, done) {
+  if (done && !task.done) task.completedOn = day();
+  if (!done) delete task.completedOn;
+  task.done = done;
+}
+
+function activityByDay() {
+  const days = new Map(
+    Array.from({ length: 7 }, (_, i) => [iso(shift(noon(today), i - 6)), []]),
+  );
+  for (const task of db.tasks) {
+    if (!task.done || task.sample) continue;
+    days.get(task.completedOn || task.date)?.push({
+      name: taskName(task),
+      estimated: !task.completedOn,
+    });
+  }
+  for (const goal of db.goals) {
+    if (goal.type !== "daily") continue;
+    for (const date of new Set(goal.dates)) {
+      days.get(date)?.push({ name: goal.name, daily: true });
+    }
+  }
+  return days;
+}
+
+function activityStrip() {
+  const days = activityByDay();
+  const dates = [...days.keys()].map(noon);
+  const range = new Intl.DateTimeFormat(locale(), {
+    month: "short",
+    day: "numeric",
+  });
+  const weekday = new Intl.DateTimeFormat(locale(), {
+    weekday: persian() ? "narrow" : "short",
+  });
+  const number = new Intl.DateTimeFormat(locale(), { day: "numeric" });
+  const full = new Intl.DateTimeFormat(locale(), { dateStyle: "full" });
+  const cells = dates
+    .map((date) => {
+      const key = iso(date),
+        items = days.get(key),
+        count = items.length;
+      const estimate = items.some((item) => item.estimated);
+      const label = [
+        full.format(date),
+        tr("Tasks and check-ins"),
+        num(count),
+        estimate ? tr("Includes estimated dates") : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      return `<button data-action="activity" data-id="${key}" aria-haspopup="dialog"
+      aria-label="${label}" title="${label}" ${key === today ? 'aria-current="date"' : ""}
+      class="activityDay level${Math.min(4, count)}">
+      <time datetime="${key}">${weekday.format(date)} <strong>${number.format(date)}</strong></time>
+      <span>${estimate ? "≈" : ""}${num(count)}</span></button>`;
+    })
+    .join("");
+  return `<section class="week" aria-label="${tr("Last 7 days")}">
+    <div><h2>${tr("Tasks and check-ins")}</h2><small>${range.formatRange(dates[0], dates[6])}</small></div>
+    <div class="activityDays">${cells}</div></section>`;
+}
+
+function showActivity(date) {
+  const items = activityByDay().get(date);
+  if (!items) return;
+  const title = noon(date).toLocaleDateString(locale(), { dateStyle: "full" });
+  const rows = items
+    .map(
+      (item) => `<li>${icon(item.daily ? Target : Check, 17)}
+    <bdi>${escape(item.name)}${item.estimated ? " ≈" : ""}</bdi></li>`,
+    )
+    .join("");
+  modal(
+    title,
+    rows
+      ? `<ul class="activityLog">${rows}</ul>${items.some((item) => item.estimated) ? `<p>${tr("≈ Scheduled date used because the completion date was not recorded.")}</p>` : ""}`
+      : `<p>${tr("No completed tasks or check-ins.")}</p>`,
+  );
+}
+
 function render() {
   const list = listFor(view),
     goal = goalFor(view),
@@ -574,7 +656,7 @@ function render() {
   <div class="lists">${tr("My lists")} ${button("list", "New list", Plus)}</div>
   ${db.lists.map((l) => nav(l.id, listName(l), `<i style="color:${l.color}">${icon(Hash, 19)}</i>`)).join("")}
   <button class="nav muted" data-action="list">${icon(Plus)}${tr("Add list")}</button>
-  <footer><button class="nav" data-action="profiles" aria-haspopup="dialog">${icon(Users)}<span dir="auto">${escape(profiles().items.find((p) => p.id === active)?.name || tr("Default profile"))}</span>${icon(persian()?ChevronLeft:ChevronRight,16)}</button><button class="nav" data-action="settings" aria-haspopup="dialog">${icon(Settings)}${tr("Settings")}</button></footer>`;
+  <footer><button class="nav" data-action="profiles" aria-haspopup="dialog">${icon(Users)}<span dir="auto">${escape(profiles().items.find((p) => p.id === active)?.name || tr("Default profile"))}</span>${icon(persian() ? ChevronLeft : ChevronRight, 16)}</button><button class="nav" data-action="settings" aria-haspopup="dialog">${icon(Settings)}${tr("Settings")}</button></footer>`;
   const tasks = db.tasks.filter(
     (t) => matches(t, view) && (!filter || t.list === filter),
   );
@@ -605,7 +687,7 @@ function render() {
   $("#taskContent").innerHTML =
     goal?.type === "daily"
       ? dailySection(goal)
-      : `${view === "Today" ? dailySection() : ""}<section class="tools"><h2>${tr("Tasks")}</h2><b>${num(shown.length)}</b>
+      : `${view === "Today" ? activityStrip() + dailySection() : ""}<section class="tools"><h2>${tr("Tasks")}</h2><b>${num(shown.length)}</b>
   <div class="spacer"></div>
   ${!goal ? `<button class="sort newGoal" aria-label="${tr("Add goal")}" data-action="goal">${icon(Target, 17)}<span>${tr("Add goal")}</span></button>` : ""}
   <button class="icon" type="button" data-pomo="open" aria-haspopup="dialog" aria-label="${tr("Pomodoro")}" title="${tr("Pomodoro")}">${tomato}</button>
@@ -916,8 +998,10 @@ document.addEventListener("click", (e) => {
           finish();
         },
       );
+    case "activity":
+      return showActivity(value);
     case "toggle":
-      t.done = !t.done;
+      setCompletion(t, !t.done);
       if (goalFor(t.goal))
         notify(
           escape(goalFor(t.goal).name) + " · " + goalSummary(goalFor(t.goal)),

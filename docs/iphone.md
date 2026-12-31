@@ -14,6 +14,8 @@ Use one address consistently. If you already created tasks on a private preview,
 
 ## How it works
 
+To see [seven-day activity](activity.md), open Dayridge online, close all Dayridge windows and launch it again from the same icon after the update downloads. Keep your site data intact.
+
 [The manifest](../web/public/manifest.webmanifest) requests standalone display. [The build script](../web/offline.mjs) generates a service worker with a versioned cache for packaged assets. [The app](../web/app.js) registers it on GitHub Pages. Updates clear older app caches for this scope and leave planner storage alone.
 
 Check offline support after installation by adding a sample task, closing the app and reopening from the icon in airplane mode. Verify the task remains visible and the profile and Settings rows are distinct. Reconnect after testing.

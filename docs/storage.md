@@ -15,6 +15,8 @@ These are the Default profile keys. [Additional profiles](profiles.md) use the s
 
 ## Export and checks
 
+Completed tasks can include a local YYYY-MM-DD `completedOn` value in planner JSON. Existing exports without it remain valid. See [activity](activity.md) for how scheduled dates are used when completion dates are missing.
+
 On [iPhone](iphone.md) open the installed Home Screen icon before creating records. Its local storage can differ from Safari. The offline cache contains app assets only. It does not back up tasks.
 
 Use **Settings → Export tasks, goals and lists** to download `dayridge-YYYY-MM-DD.json`. This is a readable copy of the planner database. Treat it as private because it can contain personal notes. Export laps from the [stopwatch](stopwatch.md) before saving or resetting.

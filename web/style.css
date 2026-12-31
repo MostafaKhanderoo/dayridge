@@ -265,6 +265,107 @@ h1 {
   font-size: 13px;
   color: #595078;
 }
+.week {
+  margin-top: 21px;
+}
+.week > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+.week h2 {
+  font-size: 15px;
+  letter-spacing: normal;
+}
+.week small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.activityDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 12px);
+}
+.activityDay {
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.activityDay time {
+  color: var(--muted);
+}
+.activityDay strong {
+  color: var(--purple);
+}
+.activityDay span {
+  width: 92%;
+  font-weight: 650;
+  line-height: 26px;
+  border-radius: 7px;
+  background: var(--line);
+}
+.activityDay.level1 span {
+  background: #ded6ff;
+  color: #402981;
+}
+.activityDay.level2 span {
+  background: #b49aff;
+  color: #261059;
+}
+.activityDay.level3 span {
+  background: #7854dc;
+  color: white;
+}
+.activityDay.level4 span {
+  background: #5329b6;
+  color: white;
+}
+.activityDay:is(:hover, [aria-current]) {
+  border-color: var(--purple);
+}
+.activityDay[aria-current] {
+  background: rgba(143, 115, 255, 0.1);
+}
+.activityLog {
+  padding: 0;
+  margin: 0;
+}
+.activityLog li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.activityLog svg {
+  color: var(--purple);
+  flex: none;
+}
+@media (max-width: 600px) {
+  .activityDay {
+    font-size: 12px;
+    gap: 5px;
+    border-radius: 10px;
+  }
+  .activityDay strong {
+    display: block;
+    font-size: 15px;
+    margin-top: 3px;
+  }
+  .week h2 {
+    font-size: 14px;
+  }
+  .week small {
+    font-size: 12px;
+  }
+}
 .tools {
   gap: 10px;
   margin-block: 32px 19px;
@@ -705,8 +806,12 @@ footer .nav[data-action="profiles"] {
   font-weight: 620;
   min-height: 50px;
 }
-footer .nav svg { flex: none; }
-footer [data-action="profiles"] svg:last-child { margin-inline-start: auto; }
+footer .nav svg {
+  flex: none;
+}
+footer [data-action="profiles"] svg:last-child {
+  margin-inline-start: auto;
+}
 .lists {
   margin-top: 11px;
   padding-top: 10px;

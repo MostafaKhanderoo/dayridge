@@ -6,6 +6,8 @@ Use **Today** for the local date, **Upcoming** for later dates, **Important** fo
 
 ## Working with tasks
 
+Completing a task records the local date for [seven-day activity](activity.md), even if its scheduled date is different. Reopening removes that contribution.
+
 - Add a title (up to 160 characters), optional notes, a date and optional start time. Choose a list and a time goal independently. See [Scheduling](scheduling.md) and [Time goals](time-goals.md).
 - Click a title to edit it, the circle to toggle completion or the star to change importance. Search titles and notes with Ctrl K or Cmd K. Use sorting to put important tasks first or order by title.
 - Delete a task from its actions menu. The Undo message lasts up to six seconds and can be replaced by another notification. Undo restores the original position and clears references to lists or goals that no longer exist.

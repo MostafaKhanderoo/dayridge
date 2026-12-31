@@ -1,4 +1,9 @@
 export default {
+  "Tasks and check-ins": "کارها و ثبت‌های روزانه",
+  "Last 7 days": "۷ روز گذشته",
+  "Includes estimated dates": "شامل تاریخ‌های تقریبی",
+  "≈ Scheduled date used because the completion date was not recorded.": "≈ چون تاریخ انجام ثبت نشده، تاریخ برنامه‌ریزی نمایش داده شده است.",
+  "No completed tasks or check-ins.": "کاری انجام نشده و هدف روزانه‌ای ثبت نشده است.",
   "Default profile": "نمایه پیش‌فرض",
   "Local profiles": "نمایه‌های محلی",
   "New profile name": "نام نمایه جدید",

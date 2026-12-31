@@ -1,5 +1,11 @@
 # Dayridge change history
 
+## 2026-12-31 · Seven-day activity
+
+Today now includes a rolling [activity strip](activity.md) below the banner. web/app.js records local completion dates and combines completed tasks with daily check-ins. web/storage.js accepts the optional date so older exports still load. Older dates based on schedules are marked ≈. Updated web/style.css, web/persian.js, tests/planner.mjs, the screenshot, feature guides, README, npm metadata and Android manifest for 1.1.0.
+
+The desktop and mobile planner tests passed, including profile separation, reopening, the date cutoff and deduplicated check-ins. GitHub Pages deployed build 70938c5. Live Chrome and WebKit offline checks passed, as did Windows recovery, simulated imports and Android signing checks. Physical phone installation was not tested.
+
 ## 2026-12-31 · iPhone deployment verified
 
 GitHub Pages finished deploying the [public planner](https://mostafakhanderoo.github.io/dayridge/) from gh-pages. The [iPhone guide](iphone.md) now explains which address to install. A separate owner-only fallback was published during the delay. Its local records stay separate. The live manifest, sidebar alignment and offline sample task reload passed in Chrome and WebKit with iPhone dimensions. A physical phone was not tested. Both 1.0.1 installer downloads matched the local release checksums.

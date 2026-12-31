@@ -72,6 +72,7 @@ export function validate(data, key = planner) {
   }
   for (const t of tasks) {
     check(name(t.title) && validDate(t.date) && typeof t.done === "boolean");
+    if (t.completedOn !== undefined) check(validDate(t.completedOn));
     check(!t.time || /^([01]\d|2[0-3]):[0-5]\d$/.test(t.time));
     check(!t.notes || typeof t.notes === "string");
     check(natural(t.duration ?? 0) && natural(t.focusMinutes ?? 0));
