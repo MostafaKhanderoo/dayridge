@@ -1,5 +1,9 @@
 # Dayridge change history
 
+## 2026-12-31 · iPhone deployment verified
+
+GitHub Pages finished deploying the [public planner](https://mostafakhanderoo.github.io/dayridge/) from gh-pages. The [iPhone guide](iphone.md) now explains which address to install. A separate owner-only fallback was published during the delay. Its local records stay separate. The live manifest, sidebar alignment and offline sample task reload passed in Chrome and WebKit with iPhone dimensions. A physical phone was not tested. Both 1.0.1 installer downloads matched the local release checksums.
+
 ## 2026-12-31 · iPhone and sidebar update
 
 The [sidebar](appearance.md) now gives the active profile a tinted full-width row with a directional arrow. Settings sits underneath with an aligned icon. Updated web/app.js, web/style.css and docs/today.png. Rebuilt [Windows](windows.md) and [Android](android.md) to replace the older cramped layout. The Android manifest now uses version code 2 with the same signing certificate. No planner migration is required.

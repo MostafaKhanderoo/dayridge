@@ -2,13 +2,15 @@
 
 [All guides](README.md) · [Storage](storage.md)
 
-1. Open [Dayridge](https://mostafakhanderoo.github.io/dayridge/) in Safari while online.
+1. Open [Dayridge](https://mostafakhanderoo.github.io/dayridge/) in Safari while online. The public app requires no sign-in. If the link opens inside another app, copy it into Safari.
 2. Tap Share, then **Add to Home Screen**. If hidden, use Edit Actions. Turn on **Open as Web App** when offered and tap **Add**. See [Apple’s instructions](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27).
 3. Launch the icon while online and let the planner load before going offline. Use the installed icon consistently for your records.
 
 This is a Home Screen web app. It has no IPA, signing certificate, subscription, weekly renewal or laptop requirement. Open it online periodically to receive changes. Close other Dayridge windows and reopen the app if an update is waiting.
 
 The planner stores data locally. Existing desktop and browser profiles do not sync to your phone. The installed app may have separate storage from Safari. Export each planner from Settings and save the JSON in Files before removing the icon or clearing data. Windows supports importing that export. The iPhone version has no restore screen. Background timers and chimes can be delayed when iOS suspends the app.
+
+Use one address consistently. If you already created tasks on a private preview, keep using that installation and back up your records. The public site cannot read another site's local storage.
 
 ## How it works
 
