@@ -6,7 +6,7 @@ Open **Today**. The strip below the landscape covers the six preceding local dat
 
 Use **Previous week** and **Next week** to move seven days at a time. The arrows reverse in Persian. The forward arrow stops at today. **Today** returns from any earlier range. Browsing changes only this strip. Reloading returns to the latest week.
 
-The checkmark count shows completed tasks only. Daily check-ins still affect the color. Two completed tasks and an exercise check-in show two tasks with color level three. A repeated check-in for the same goal and date adds nothing. Timer minutes alone do not increase the count. The strip spans all lists in the active profile, even when the task list is filtered. Untouched samples are excluded.
+The checkmark count shows completed tasks only. Daily check-ins still affect the color. Two completed tasks and an exercise check-in show two tasks with color level three. A repeated check-in for the same goal and date adds nothing. Timer minutes alone do not increase the count. The strip spans all lists in the active profile, even when the task list is filtered. New planners display zero counts and time until you record activity.
 
 Gray means zero. Four progressively deeper purple shades represent one, two, three and four or more. The number continues past four. An ≈ indicates that at least one older task has no recorded completion date. Open the day to see which entries use their scheduled date instead.
 

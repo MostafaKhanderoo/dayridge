@@ -1,5 +1,11 @@
 # Dayridge change history
 
+## 2026-12-31 · Empty first launch
+
+Removed the ten starter tasks, four preset lists and manual cleanup option from web/app.js and obsolete strings from web/persian.js. Updated web/pomodoro.js and added automatic [legacy cleanup](storage.md). Existing user records, edited examples and lists used by personal tasks are preserved. Updated the package and Android versions, README, first-launch screenshot and feature guides.
+
+Updated tests/planner.mjs, tests/iphone.mjs, tests/windows-import.mjs and windows/Dayridge.cs to start empty. The build, desktop and mobile planner tests, mixed-profile cleanup, Windows recovery and imports, and Android signing checks passed. The [live web app](iphone.md) deployed from 5d1919d passed empty first launch and offline reload in mobile-sized Chrome. No physical phone installation was tested.
+
 ## 2026-12-31 · iPhone installation links
 
 Renamed the generic web link in the README downloads table to **Install on iPhone** and added a collapsible QR code. Updated the [iPhone guide](iphone.md), [publishing instructions](publishing.md) and 1.2.0 release instructions. An independent reader decoded docs/iphone-qr.png to the public Pages address. The live manifest, phone layout and offline reload passed in Chrome. This documentation change leaves the binaries and stored data unchanged.

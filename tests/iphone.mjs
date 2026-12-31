@@ -13,7 +13,8 @@ try {
   const response = await page.goto(server?.resolvedUrls.local[0] ?? "https://mostafakhanderoo.github.io/dayridge/");
   assert.equal(response.status(), 200);
   if(server) await page.evaluate(async () => {await navigator.serviceWorker.register("./sw.js");});
-  await page.waitForSelector("article");
+  await page.waitForSelector(".empty");
+  assert.equal(await page.locator("article").count(), 0);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   const manifest = await page.evaluate(async () =>
     (await fetch(document.querySelector("link[rel=manifest]").href)).json());

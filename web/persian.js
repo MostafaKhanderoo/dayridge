@@ -216,30 +216,11 @@ export default {
   "All lists": "همهٔ فهرست‌ها",
   "Tasks and goals are saved in this browser on this device. Clearing site data removes them.":
     "کارها و هدف‌ها در همین مرورگر و دستگاه ذخیره می‌شوند. پاک کردن داده‌های سایت آن‌ها را حذف می‌کند.",
-  "Remove sample tasks": "حذف کارهای نمونه",
   "Export tasks, goals and lists": "دریافت فایل کارها، هدف‌ها و فهرست‌ها",
-  "Remove sample tasks?": "کارهای نمونه حذف شوند؟",
-  "Your own tasks and any samples you changed will stay.":
-    "کارهای شما و نمونه‌هایی که تغییر داده‌اید باقی می‌مانند.",
-  Remove: "حذف",
   Undo: "بازگردانی",
   "Storage unavailable. Changes are temporary.":
     "ذخیره‌سازی در دسترس نیست. تغییرات موقتی هستند.",
   "Every minute counts!": "هر دقیقه ارزش دارد!",
   "Enter at least 1 minute in hours, minutes, or both.":
     "حداقل یک دقیقه وارد کنید. می‌توانید ساعت، دقیقه یا هر دو را بنویسید.",
-  Work: "کار",
-  Personal: "شخصی",
-  Health: "سلامتی",
-  Learning: "یادگیری",
-  "Review project proposal": "بررسی پیشنهاد پروژه",
-  "Book dentist appointment": "گرفتن وقت دندان‌پزشکی",
-  "Prepare slides for team meeting": "آماده‌سازی اسلایدهای جلسهٔ تیم",
-  "Go for a 30-minute walk": "۳۰ دقیقه پیاده‌روی",
-  "Read a chapter of Atomic Habits": "خواندن یک فصل از کتاب عادت‌های اتمی",
-  "Morning stretch": "حرکات کششی صبحگاهی",
-  "Plan the week": "برنامه‌ریزی هفتگی",
-  "Pick up groceries": "خرید مواد غذایی",
-  "Finish design brief": "تکمیل شرح طرح",
-  "Practice Spanish": "تمرین زبان اسپانیایی",
 };

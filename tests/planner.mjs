@@ -12,7 +12,15 @@ try {
     page.setDefaultTimeout(3000);
     page.on("pageerror", console.error);
     await page.goto(server.resolvedUrls.local[0]);
-    await page.waitForSelector("article");
+    await page.waitForSelector(".empty");
+    const planner = () =>
+      page.evaluate(() => JSON.parse(localStorage.getItem("dayridge-v1")));
+    const initial = await planner();
+    assert.deepEqual(
+      [initial.tasks, initial.lists, initial.goals],
+      [[], [], []],
+    );
+    assert.equal(await page.locator("article").count(), 0);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
       path: "screenshots/" + width + ".png",
@@ -133,10 +141,33 @@ try {
       .locator("article")
       .getByText("Changed", { exact: true })
       .waitFor();
-    if (width < 800) await click("header button");
-    await click("[data-action=settings]");
-    await click("[data-action=samples]");
-    await click("dialog .primary");
+    // Simulate an older mixed profile. A matching title must not remove user data.
+    const personal = await planner();
+    personal.tasks[0].list = "used";
+    personal.lists = [
+      { id: "used", name: "Used", color: "#123456", sample: true },
+      { id: "unused", name: "Unused", color: "#654321", sample: true },
+      { id: "mine", name: "My list", color: "#123456" },
+    ];
+    personal.tasks.push({
+      ...personal.tasks[0],
+      id: "demo",
+      sample: true,
+      list: "unused",
+    });
+    await page.evaluate(
+      (data) => localStorage.setItem("dayridge-v1", JSON.stringify(data)),
+      personal,
+    );
+    await page.reload();
+    await page.waitForSelector("article");
+    const migrated = await planner();
+    assert.deepEqual(migrated.tasks, [personal.tasks[0]]);
+    assert.deepEqual(
+      migrated.lists.map((l) => l.id),
+      ["used", "mine"],
+    );
+    assert(!migrated.lists.some((l) => l.sample));
     assert.equal(await page.locator("article").count(), 1);
     const summary = async (expected) =>
       assert.equal(await page.locator(".summary").innerText(), expected);

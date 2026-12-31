@@ -59,6 +59,6 @@ git diff --check
 
 The build uses relative asset paths. [tests/planner.mjs](../tests/planner.mjs) previews the built **dist/** directory on a temporary local port, so rebuild before testing code edits. Playwright launches Chrome by default. Set `BROWSER_CHANNEL` for another installed compatible channel.
 
-Browser checks cover 1280 and 390 pixel layouts, planner interactions, timers, scheduling, daily check-ins, streak gaps and validation. Separate calendar cases exercise leap day and Nowruz. Screenshots go to the ignored **screenshots/** directory. The feature guides also list manual checks. Those lists describe expected behavior and do not imply every check was executed.
+Browser checks verify empty first launch and the cleanup of older profiles with a mix of personal and example records. Fixtures stay in isolated test profiles. Browser checks cover 1280 and 390 pixel layouts, planner interactions, timers, scheduling, daily check-ins, streak gaps and validation. Separate calendar cases exercise leap day and Nowruz. Screenshots go to the ignored **screenshots/** directory. The feature guides also list manual checks. Those lists describe expected behavior and do not imply every check was executed.
 
 For documentation edits, verify local links, check the [index](README.md) and record actual results in the [change history](changes.md). Follow the [maintenance instructions](../AGENTS.md).

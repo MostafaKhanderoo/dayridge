@@ -2,7 +2,9 @@
 
 Dayridge is a daily planner for iPhone, Windows, Android and the web. Organize tasks, track goals in hours or days, and focus with a Pomodoro timer or stopwatch. The app supports English and فارسی.
 
-![Dayridge in dark mode showing today’s tasks and progress](docs/today.png)
+Every new planner starts empty. Add your first task, goal or list when you’re ready.
+
+![Dayridge on first launch with an empty task list](docs/today.png)
 
 ## Getting started
 

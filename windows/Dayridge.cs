@@ -85,13 +85,13 @@ class Dayridge : Form {
                 try {
                     string value=await core.ExecuteScriptAsync("document.querySelectorAll('article').length");
                     const string key="dayridge-v1";
-                    if(step==0 && value=="7") {
-                        await core.ExecuteScriptAsync("document.querySelector('[data-action=toggle]').click()");
+                    if(step==0 && value=="0") {
+                        await core.ExecuteScriptAsync("document.querySelector('[data-action=add]').click(); document.querySelector('[name=title]').value='Recovery check'; document.querySelector('dialog form').requestSubmit()");
                         saved=vault.Read(key);
-                        if(!saved.Contains("Review project proposal") || !saved.Contains("\"sample\":false")) throw new IOException();
+                        if(!saved.Contains("Recovery check")) throw new IOException();
                         step++; core.Reload(); return;
                     }
-                    if(step==1 && value=="7" && saved==vault.Read(key)) {
+                    if(step==1 && value=="1" && saved==vault.Read(key)) {
                         vault.Write(key,"{broken",false);
                         step++; core.Reload(); return;
                     }
@@ -100,7 +100,7 @@ class Dayridge : Form {
                         vault.Write(key,File.ReadAllText(latest),true);
                         step++; core.Reload(); return;
                     }
-                    if(step==3 && value=="7" && saved==vault.Read(key)) result=0;
+                    if(step==3 && value=="1" && saved==vault.Read(key)) result=0;
                 } catch(Exception ex) { File.WriteAllText("self-test-error.txt",ex.ToString()); }
                 Close();
             };

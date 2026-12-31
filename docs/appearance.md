@@ -10,7 +10,7 @@ The sidebar footer uses a single-column grid. The tinted profile row has a direc
 
 The desktop sidebar becomes a drawer on small screens. The progress banner uses a [landscape](landscape.md) behind the view title and progress. Timer icons keep their dialogs out of the way until opened.
 
-[app.js](../web/app.js) applies preferences and translates interface strings through [persian.js](../web/persian.js), falling back to English. Sample labels can be translated. User-entered names remain as written. Persian uses right-to-left layout, localized numerals and [Solar Hijri scheduling](scheduling.md). Duration entry accepts Persian, Arabic and Western digits.
+[app.js](../web/app.js) applies preferences and translates interface strings through [persian.js](../web/persian.js), falling back to English. User-entered names remain as written. Persian uses right-to-left layout, localized numerals and [Solar Hijri scheduling](scheduling.md). Duration entry accepts Persian, Arabic and Western digits.
 
 [style.css](../web/style.css) defines shared layout and theme styles. Inter and Vazirmatn supply typography. Lucide supplies icons. License notices are in [public](../web/public/).
 

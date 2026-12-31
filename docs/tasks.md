@@ -11,7 +11,7 @@ Completing a task records the local date for [seven-day activity](activity.md), 
 - Add a title (up to 160 characters), optional notes, a date and optional start time. Choose a list and a time goal independently. See [Scheduling](scheduling.md) and [Time goals](time-goals.md).
 - Click a title to edit it, the circle to toggle completion or the star to change importance. Search titles and notes with Ctrl K or Cmd K. Use sorting to put important tasks first or order by title.
 - Delete a task from its actions menu. The Undo message lasts up to six seconds and can be replaced by another notification. Undo restores the original position and clears references to lists or goals that no longer exist.
-- Deleting a list after confirmation clears its assignments. Tasks retain dates and remain in All tasks. **Remove sample tasks** in Settings removes only tasks still marked as samples. Editing, starring or completing an example clears its sample flag.
+- Deleting a list after confirmation clears its assignments. Tasks retain dates and remain in All tasks. New installations have no preset lists or tasks. Older profiles automatically drop untouched examples when opened. See [storage](storage.md) for what is kept.
 
 ## Implementation and checks
 

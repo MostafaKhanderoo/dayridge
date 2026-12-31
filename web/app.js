@@ -83,36 +83,20 @@ const colors = [
   "#64748b",
 ];
 const key = "dayridge-v1";
-function starter() {
-  const lists = ["Work", "Personal", "Health", "Learning"].map((name, i) => ({
-    name,
-    id: id(),
-    color: colors[i],
-    sample: true,
-  }));
-  const tasks = [
-    ["Review project proposal", 0, "09:30", true],
-    ["Book dentist appointment", 1, "11:00"],
-    ["Prepare slides for team meeting", 0, "14:00", true],
-    ["Go for a 30-minute walk", 2, "17:30"],
-    ["Read a chapter of Atomic Habits", 3, "21:00"],
-    ["Morning stretch", 2, "07:00", false, true],
-    ["Plan the week", 1, "08:00", false, true],
-    ["Pick up groceries", 1, "", false, false, 1],
-    ["Finish design brief", 0, "", false, false, 2],
-    ["Practice Spanish", 3, "", false, false, 3],
-  ].map(([title, i, time, star = false, done = false, offset = 0]) => ({
-    id: id(),
-    title,
-    list: lists[i].id,
-    time,
-    star,
-    done,
-    date: day(offset),
-    notes: "",
-    sample: true,
-  }));
-  return { lists, tasks };
+// Only legacy records explicitly marked as samples are eligible for cleanup.
+function clearExamples(data) {
+  const removed = new Set(
+    data.tasks.filter((t) => t.sample === true).map((t) => t.id),
+  );
+  data.tasks = data.tasks.filter((t) => !removed.has(t.id));
+  if (removed.has(data.pomodoro?.task)) data.pomodoro.task = "";
+  const used = new Set(data.tasks.map((t) => t.list));
+  data.lists = data.lists.filter(
+    (list) => list.sample !== true || used.has(list.id),
+  );
+  for (const list of data.lists) {
+    if (list.sample === true) delete list.sample;
+  }
 }
 let db,
   view = "Today",
@@ -142,13 +126,12 @@ function save() {
   }
 }
 db = read(key);
-if (!db) {
-  db = starter();
-  save();
-}
-// Preserve existing tasks and lists when opening an older profile.
+const initialize = !db;
+db ??= { tasks: [], lists: [], goals: [] };
 db.goals ??= [];
 db.theme ??= "dark";
+const cleanup = [...db.tasks, ...db.lists].some((item) => item.sample === true);
+if (cleanup) clearExamples(db);
 const persian = () => db.language === "fa";
 const tr = (key) => (persian() && Object.hasOwn(fa, key) ? fa[key] : key);
 const locale = () => (persian() ? "fa-IR" : "en-US");
@@ -156,8 +139,9 @@ const num = (value) =>
   persian()
     ? value.toLocaleString("fa-IR", { useGrouping: false })
     : String(value);
-const taskName = (t) => (t.sample ? tr(t.title) : t.title);
-const listName = (l) => (l.sample ? tr(l.name) : l.name);
+if (initialize || cleanup) save();
+const taskName = (t) => t.title;
+const listName = (l) => l.name;
 function preferences() {
   return `<div class="preferences"><button data-action="theme" type="button">${db.theme === "dark" ? icon(Sun, 16) + tr("Light Mode") : icon(Moon, 16) + tr("Dark Mode")}</button><button type="button" data-action="language" lang="${persian() ? "en" : "fa"}">${icon(Languages, 16)}${persian() ? "English" : "فارسی"}</button></div>`;
 }
@@ -476,8 +460,6 @@ function logSession(ms, stamp, consume) {
             title: data.title.trim(),
             goal: data.goal,
           };
-      task.title = taskName(task);
-      task.sample = false;
       task.duration = minutes + (data.mode === "add" ? task.duration || 0 : 0);
       task.loggedDays = data.mode === "add" ? { ...task.loggedDays } : {};
       const savedDay = day();
@@ -544,9 +526,11 @@ const pomo = createPomodoro({
   day,
 });
 window.addEventListener("storage", (event) => {
-  if (event.key !== key || !event.newValue) return;
+  if (event.key !== (active ? key + "-" + active : key) || !event.newValue)
+    return;
   const incoming = JSON.parse(event.newValue);
   if (!incoming.tasks || !incoming.lists) return;
+  clearExamples(incoming);
   const changed =
     JSON.stringify(incoming.pomodoro) !== JSON.stringify(db.pomodoro);
   Object.assign(db, incoming);
@@ -571,7 +555,6 @@ function activityByDay() {
     ]),
   );
   for (const task of db.tasks) {
-    if (task.sample) continue;
     const completion = task.done && (task.completedOn || task.date);
     // Dated sessions already form part of the task duration.
     let remaining = task.duration || 0;
@@ -859,7 +842,6 @@ function taskForm(t) {
         duration,
         title: data.title.trim(),
         star: !!data.star,
-        sample: false,
       };
       if (task.focusMinutes)
         task.focusMinutes = Math.min(task.focusMinutes, task.duration);
@@ -908,7 +890,7 @@ function listForm(l) {
   ${l ? `<button type="button" class="danger" data-action="removeList">${tr("Delete list")}</button>` : ""}`,
     l ? "Save changes" : "Create list",
     (data) => {
-      if (l) Object.assign(l, data, { sample: false });
+      if (l) Object.assign(l, data);
       else {
         view = id();
         db.lists.push({ ...data, id: view });
@@ -1070,13 +1052,9 @@ document.addEventListener("click", (e) => {
         notify(
           escape(goalFor(t.goal).name) + " · " + goalSummary(goalFor(t.goal)),
         );
-      t.title = taskName(t);
-      t.sample = false;
       break;
     case "star":
       t.star = !t.star;
-      t.title = taskName(t);
-      t.sample = false;
       break;
     case "add":
       return taskForm();
@@ -1144,18 +1122,7 @@ document.addEventListener("click", (e) => {
         "Settings",
         `${preferences()}<p>${desktop ? (persian() ? "پشتیبان‌های ویندوز" : "Windows backups") + " · %LOCALAPPDATA%\\Dayridge\\Data" : tr("Tasks and goals are saved in this browser on this device. Clearing site data removes them.")}</p>
     ${desktop ? '<button class="nav" type="button" data-action="restore">' + (persian() ? "بازیابی از فایل JSON" : "Import or restore planner JSON") + "</button>" : ""}
-    ${db.tasks.some((t) => t.sample) ? `<button class="nav danger" type="button" data-action="samples">${tr("Remove sample tasks")}</button>` : ""}
     <button class="nav" type="button" data-action="export">${tr("Export tasks, goals and lists")}</button>`,
-      );
-    case "samples":
-      return modal(
-        "Remove sample tasks?",
-        tr("Your own tasks and any samples you changed will stay."),
-        "Remove",
-        () => {
-          db.tasks = db.tasks.filter((t) => !t.sample);
-          finish();
-        },
       );
     case "restore":
       if (desktop) restore(key, persian());

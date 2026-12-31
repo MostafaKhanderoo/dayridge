@@ -6,7 +6,7 @@ Open the sidebar and select **Default profile** (نمایه پیش‌فرض) abo
 
 A new planner starts with no tasks, lists, goals or timer sessions. It copies the current theme and language once. Each planner then keeps its own preferences, Pomodoro sessions, stopwatch laps and check-ins. If Alex checked in on 12 of 50 days, Sam starts with no goal and Alex still has 12 when switching back. Exports and Windows imports affect the selected planner. There is no profile deletion control.
 
-Profiles organize a shared device. Anyone with access to the unlocked app can switch profiles. For privacy, use separate operating system or browser accounts. There is no login, cloud database or cross-device sync. Public GitHub source and downloads contain examples only.
+Profiles organize a shared device. Anyone with access to the unlocked app can switch profiles. For privacy, use separate operating system or browser accounts. There is no login, cloud database or cross-device sync. The default profile and all new profiles start empty. Older profiles are [cleaned up](storage.md) individually when opened.
 
 ## Implementation and verification
 

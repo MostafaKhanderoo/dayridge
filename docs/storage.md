@@ -15,6 +15,10 @@ These are the Default profile keys. [Additional profiles](profiles.md) use the s
 
 ## Export and checks
 
+Version 1.2.1 starts every planner with empty task, list and goal arrays. When an older profile opens, [app.js](../web/app.js) removes tasks explicitly marked `sample: true` and disconnects a Pomodoro link to any removed task. It removes unused sample lists and retains lists referenced by personal tasks. Retained lists become ordinary lists. Edited examples whose sample flag was cleared by earlier versions stay in place. Titles are never used to identify examples.
+
+The same cleanup runs when opening an imported profile. Original export files and backups stay untouched. Invalid records still stop loading rather than triggering a reset. If storage is unavailable, the cleanup can be retried on the next launch.
+
 Tasks may include a `loggedDays` object mapping local YYYY-MM-DD dates to saved timer minutes. [storage.js](../web/storage.js) checks valid dates, nonnegative whole minutes and a sum no greater than the task duration. Older files remain valid without it. The selected week is temporary and is not exported.
 
 Completed tasks can include a local YYYY-MM-DD `completedOn` value in planner JSON. Existing exports without it remain valid. See [activity](activity.md) for how scheduled dates are used when completion dates are missing.

@@ -127,8 +127,6 @@ export function createPomodoro({
     const spent = Math.floor((p[p.phase] * minute - remaining()) / minute);
     let message = tr(focus ? "Focus complete" : "Break complete");
     if (focus && spent > 0 && t) {
-      t.title = taskName(t);
-      t.sample = false;
       t.focusMinutes = (t.focusMinutes || 0) + spent;
       const date = day();
       t.loggedDays ??= {};

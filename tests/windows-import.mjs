@@ -15,7 +15,7 @@ try {
     }}}};
   });
   await page.goto("https://dayridge.invalid/index.html");
-  await page.waitForSelector("article");
+  await page.waitForSelector(".empty");
   const raw=()=>page.evaluate(()=>localStorage.getItem("dayridge-v1"));
   const before=await raw();
   const data=JSON.parse(before);

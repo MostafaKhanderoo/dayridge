@@ -6,7 +6,7 @@
 
 1. In the browser profile and site where your tasks appear, pause Pomodoro and save any stopwatch time you want credited. Use **Settings → Export tasks, goals and lists**. Keep the dated JSON somewhere separate from the PC. Laps have their own CSV export and cannot be imported from CSV.
 2. Run **Dayridge-Setup-x64.exe** on Windows x64 with .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. This local build is unsigned. Verify its origin before opening. It uses a per-user Start menu shortcut and runs offline without Node or a preview server.
-3. Windows starts with examples on a fresh install. Choose **Settings → Import or restore planner JSON** (بازیابی از فایل JSON). Select your own export and check the counts. Confirm to replace the Windows planner. Cancel leaves it intact. Import does not merge or sync. The original browser records are separate.
+3. A fresh install opens an empty planner. To transfer an existing planner, choose **Settings → Import or restore planner JSON** (بازیابی از فایل JSON). Select your own export and check the counts. Confirm to replace the Windows planner. Cancel leaves it intact. Import does not merge or sync. The original browser records are separate.
 4. Compare tasks, notes, goals, check-ins and preferences, then close and reopen Windows to verify them. For example, 12 saved check-in dates should still show 12 of 50 days. Keep your original export.
 
 ## Backups and recovery
@@ -21,6 +21,6 @@ If a write warning appears, export any changes before closing and check free spa
 
 ## Update or remove
 
-For the 1.2.0 [weekly navigation and daily time update](activity.md), close every open copy, run the new installer and use its refreshed Start menu shortcut to launch the new build. No data migration is needed.
+For the 1.2.1 [empty planner update](storage.md), close every open copy, run the new installer and use its refreshed Start menu shortcut to launch the new build. No data migration is needed.
 
 Close Dayridge before rerunning [Setup](../windows/Setup.cs). Each installation extracts a fresh build under `%LOCALAPPDATA%\Programs\Dayridge` and updates the Start menu shortcut. Older builds remain there. To remove the app manually, close it and remove that program folder and Dayridge shortcut. Keep the separate data directory. No automatic updates or cloud account are involved.
