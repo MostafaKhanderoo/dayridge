@@ -2,7 +2,7 @@
 
 Dayridge is a daily planner for iPhone, Windows, Android and the web. Organize tasks, track goals in hours or days, and focus with a Pomodoro timer or stopwatch. The app supports English and فارسی.
 
-Every new planner starts empty. Add your first task, goal or list when you’re ready.
+Every new planner starts empty. Add your first task, goal, note or list when you’re ready.
 
 ![Dayridge on first launch with an empty task list](docs/today.png)
 
@@ -10,6 +10,7 @@ Every new planner starts empty. Add your first task, goal or list when you’re 
 
 - **See your week.** Use the [weekly activity](docs/activity.md) arrows on Today to browse earlier weeks. Each day shows completed tasks and time spent in hours and minutes. Tap a date for the breakdown.
 - **Plan your day.** Choose **Add task** to schedule something. Use **Add goal** to track a time target or check in once a day.
+- **Write a note.** Open [Notes](docs/notes.md) to write freely, or choose **Add note** on a goal to keep ideas with it.
 - **Share a device.** Select **Default profile** above Settings to create a separate planner. Anyone using the unlocked app can switch profiles.
 - **Keep a backup.** Your data stays on this device. Export each planner from Settings before clearing data or uninstalling.
 

@@ -20,3 +20,5 @@ The progress bar stops at 100%. The summary retains actual totals. Reassigning a
 ## Check the totals
 
 Link a 60-minute Reading Practice task to a 300-hour goal. Complete a [25-minute focus session](pomodoro.md) and expect 25 minutes. Complete the task and expect 60 minutes. Reopen it and expect 25 minutes again. Compare [stopwatch](stopwatch.md) logging, which edits duration. [Daily goals](daily-goals.md) use separate check-ins.
+
+Choose **Add note** on a goal to attach [notes](notes.md) without changing progress. Deleting the goal keeps the notes in Notes.

@@ -19,6 +19,7 @@ import { art, animateUndergrowth } from "./landscape";
 import {
   createElement,
   Users,
+  NotebookPen,
   Flame,
   Trophy,
   ChevronLeft,
@@ -129,6 +130,7 @@ db = read(key);
 const initialize = !db;
 db ??= { tasks: [], lists: [], goals: [] };
 db.goals ??= [];
+db.notes ??= [];
 db.theme ??= "dark";
 const cleanup = [...db.tasks, ...db.lists].some((item) => item.sample === true);
 if (cleanup) clearExamples(db);
@@ -362,6 +364,7 @@ const views = {
   "All tasks": Layers,
   Important: Star,
   Completed: CircleCheck,
+  Notes: NotebookPen,
 };
 const listFor = (value) => db.lists.find((l) => l.id === value);
 function matches(t, v) {
@@ -384,9 +387,12 @@ function button(action, label, shape, extra = "", size = 18) {
   return `<button type="button" class="icon ${extra}" data-action="${action}" aria-label="${tr(label)}" title="${tr(label)}">${icon(shape, size)}</button>`;
 }
 function nav(value, name, symbol) {
-  const count = db.tasks.filter(
-    (t) => matches(t, value) && (value === "Completed" || !t.done),
-  ).length;
+  const count =
+    value === "Notes"
+      ? db.notes.length
+      : db.tasks.filter(
+          (t) => matches(t, value) && (value === "Completed" || !t.done),
+        ).length;
   return `<button class="nav ${view === value ? "selected" : ""}" data-action="view" data-id="${value}">${symbol}<span>${escape(name)}</span><small>${count ? num(count) : ""}</small></button>`;
 }
 const brand = `<div class="brand"><img src="${logo}" alt="">Dayridge</div>`;
@@ -660,6 +666,94 @@ function showActivity(date) {
   );
 }
 
+function noteSection(goal) {
+  const notes = goal
+    ? db.notes.filter((note) => note.goal === goal.id)
+    : db.notes;
+  const format = new Intl.DateTimeFormat(locale(), {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  const cards = notes
+    .map((note) => {
+      const linked = goalFor(note.goal);
+      return `<button class="noteCard" data-action="editNote" data-id="${note.id}" aria-haspopup="dialog">
+      <small>${icon(NotebookPen, 16)}${format.format(note.updatedAt)}${icon(Pencil, 15)}</small>
+      ${note.title ? `<strong dir="auto">${escape(note.title)}</strong>` : ""}
+      <span dir="auto">${escape(note.body)}</span>
+      ${linked && !goal ? `<em>${icon(Target, 14)}<bdi>${escape(linked.name)}</bdi></em>` : ""}
+    </button>`;
+    })
+    .join("");
+  return `<section class="notebook"><div class="noteHead">
+    <h2>${goal ? tr("Notes") : tr("All notes")}</h2><b>${num(notes.length)}</b>
+    <button class="primary" data-action="newNote">${icon(Plus, 17)}${tr("Add note")}</button></div>
+    ${cards ? `<div class="noteGrid">${cards}</div>` : goal ? "" : `<div class="empty">${icon(NotebookPen, 32)}${tr("No notes yet. Add your first note above.")}</div>`}
+  </section>`;
+}
+
+function saveNotes(notes) {
+  const previous = db.notes;
+  db.notes = notes;
+  if (!save()) {
+    db.notes = previous;
+    alert(
+      tr("Could not save your changes. Check available storage and try again."),
+    );
+    return;
+  }
+  close();
+  render();
+}
+
+function noteForm(note) {
+  const linked = note ? note.goal : goalFor(view)?.id;
+  modal(
+    note ? "Edit note" : "Add note",
+    `
+    <label>${tr("Title (optional)")}<input dir="auto" name="noteTitle" maxlength="160" value="${escape(note?.title || "")}"></label>
+    <label>${tr("Note")}<textarea dir="auto" autofocus name="body" rows="8" placeholder="${tr("Write a note…")}"></textarea></label>
+    <p role="alert" hidden id="noteError" class="danger">${tr("Write something before saving your note.")}</p>
+    <label>${tr("Goal")}<select name="goal"><option value="">${tr("No goal")}</option>
+    ${db.goals.map((g) => `<option value="${g.id}" ${linked === g.id ? "selected" : ""}>${escape(g.name)}</option>`).join("")}</select></label>
+    ${note ? `<button type="button" class="danger" data-action="deleteNote">${icon(Trash2, 16)}${tr("Delete note")}</button>` : ""}
+    `,
+    "Save note",
+    ({ noteTitle, body, goal }) => {
+      if (!body.trim()) {
+        $("#noteError").hidden = false;
+        field.setAttribute("aria-invalid", "true");
+        field.focus();
+        return;
+      }
+      const entry = {
+        id: note?.id || id(),
+        title: noteTitle.trim(),
+        body,
+        goal: goalFor(goal)?.id || "",
+        updatedAt: Date.now(),
+      };
+      saveNotes([entry, ...db.notes.filter((n) => n.id !== entry.id)]);
+    },
+  );
+  const field = dialog.querySelector("textarea");
+  field.value = note?.body || "";
+  field.setAttribute("aria-describedby", "noteError");
+  field.oninput = () => {
+    if (field.value.trim()) {
+      $("#noteError").hidden = true;
+      field.removeAttribute("aria-invalid");
+    }
+  };
+  if (note)
+    dialog.querySelector("[data-action=deleteNote]").onclick = (event) => {
+      event.stopPropagation();
+      if (confirm(tr("Delete this note permanently?")))
+        saveNotes(db.notes.filter((n) => n.id !== note.id));
+    };
+}
+
 function render() {
   const list = listFor(view),
     goal = goalFor(view),
@@ -709,10 +803,15 @@ function render() {
   <div class="progress"><div style="width:${goal ? Math.min(100, (100 * earned(goal)) / goal.target) : (100 * done.length) / (tasks.length || 1)}%"></div></div>
   <div class="summary">${goal ? goalSummary(goal) : persian() ? `${num(done.length)} از ${num(tasks.length)} کار انجام شده` : `${done.length} of ${tasks.length} tasks completed`}</div>
   `;
-  $("#taskContent").innerHTML =
-    goal?.type === "daily"
-      ? dailySection(goal)
-      : `${view === "Today" ? activityStrip() + dailySection() : ""}<section class="tools"><h2>${tr("Tasks")}</h2><b>${num(shown.length)}</b>
+  if (view === "Notes") {
+    $(".intro .progress").remove();
+    $(".intro .summary").remove();
+    $("#taskContent").innerHTML = noteSection();
+  } else
+    $("#taskContent").innerHTML =
+      goal?.type === "daily"
+        ? dailySection(goal)
+        : `${view === "Today" ? activityStrip() + dailySection() : ""}<section class="tools"><h2>${tr("Tasks")}</h2><b>${num(shown.length)}</b>
   <div class="spacer"></div>
   ${!goal ? `<button class="sort newGoal" aria-label="${tr("Add goal")}" data-action="goal">${icon(Target, 17)}<span>${tr("Add goal")}</span></button>` : ""}
   <button class="icon" type="button" data-pomo="open" aria-haspopup="dialog" aria-label="${tr("Pomodoro")}" title="${tr("Pomodoro")}">${tomato}</button>
@@ -723,6 +822,8 @@ function render() {
   ${filter ? `<button class="chip" data-action="clear">${escape(listName(listFor(filter)))} ${icon(X, 14)}</button>` : ""}
   ${shown.map(row).join("") || `<div class="empty">${icon(ListChecks, 32)}${done.length ? tr("All caught up!") : tr("No tasks here yet.")}</div>`}
   ${done.length && view !== "Completed" ? `<button class="completed" data-action="expand" aria-expanded="${expanded}">${icon(expanded ? ChevronDown : ChevronRight, 17)}${tr("Completed")} <b>${num(done.length)}</b></button>${expanded ? done.map(row).join("") : ""}` : ""}`;
+  if (goal)
+    $("#taskContent").insertAdjacentHTML("beforeend", noteSection(goal));
   if (goal?.type === "daily") mountHistory(goal);
   watch.refresh();
   pomo.refresh();
@@ -744,6 +845,7 @@ function profileDialog() {
           tasks: [],
           lists: [],
           goals: [],
+          notes: [],
           language: db.language,
           theme: db.theme,
         });
@@ -914,23 +1016,35 @@ function choice(action, title, items) {
 
 function search() {
   modal(
-    "Search tasks",
-    `<input autofocus type="search" placeholder="${tr("Search titles and notes")}" aria-label="${tr("Search tasks")}"><div id="results"></div>`,
+    "Search tasks and notes",
+    `<input autofocus type="search" placeholder="${tr("Search titles and notes")}" aria-label="${tr("Search tasks and notes")}"><div id="results"></div>`,
   );
   const field = dialog.querySelector("input");
   field.oninput = () => {
+    const notes = db.notes
+      .filter((n) =>
+        (n.title + " " + n.body)
+          .toLowerCase()
+          .includes(field.value.toLowerCase()),
+      )
+      .map(
+        (n) =>
+          `<button type="button" class="nav" data-action="editNote" data-id="${n.id}">${icon(NotebookPen)}<span>${escape(n.title || n.body)}</span></button>`,
+      )
+      .join("");
     $("#results").innerHTML =
-      db.tasks
-        .filter((t) =>
-          (taskName(t) + " " + t.notes)
-            .toLowerCase()
-            .includes(field.value.toLowerCase()),
-        )
-        .map(
-          (t) =>
-            `<button class="nav" type="button" data-action="edit" data-id="${t.id}">${t.done ? icon(CircleCheck) : ""}${escape(taskName(t))}</button>`,
-        )
-        .join("") || tr("No matching tasks");
+      notes +
+        db.tasks
+          .filter((t) =>
+            (taskName(t) + " " + t.notes)
+              .toLowerCase()
+              .includes(field.value.toLowerCase()),
+          )
+          .map(
+            (t) =>
+              `<button class="nav" type="button" data-action="edit" data-id="${t.id}">${t.done ? icon(CircleCheck) : ""}${escape(taskName(t))}</button>`,
+          )
+          .join("") || tr("No matching tasks or notes");
   };
   field.oninput();
 }
@@ -981,6 +1095,10 @@ document.addEventListener("click", (e) => {
     case "goal":
       close();
       return goalForm();
+    case "newNote":
+      return noteForm();
+    case "editNote":
+      return noteForm(db.notes.find((n) => n.id === value));
     case "checkDay": {
       const goal = goalFor(value),
         date = day();
@@ -1003,10 +1121,14 @@ document.addEventListener("click", (e) => {
           goalFor(view)?.type === "daily"
             ? "This will delete the check-in history."
             : "Linked tasks will keep their time and become independent.",
-        ),
+        ) +
+          (db.notes.some((n) => n.goal === view)
+            ? " " + tr("Linked notes will stay in Notes.")
+            : ""),
         "Delete goal",
         () => {
           db.goals = db.goals.filter((g) => g.id !== view);
+          for (const note of db.notes) if (note.goal === view) note.goal = "";
           db.tasks.forEach((t) => {
             if (t.goal === view) t.goal = "";
           });
@@ -1122,7 +1244,7 @@ document.addEventListener("click", (e) => {
         "Settings",
         `${preferences()}<p>${desktop ? (persian() ? "پشتیبان‌های ویندوز" : "Windows backups") + " · %LOCALAPPDATA%\\Dayridge\\Data" : tr("Tasks and goals are saved in this browser on this device. Clearing site data removes them.")}</p>
     ${desktop ? '<button class="nav" type="button" data-action="restore">' + (persian() ? "بازیابی از فایل JSON" : "Import or restore planner JSON") + "</button>" : ""}
-    <button class="nav" type="button" data-action="export">${tr("Export tasks, goals and lists")}</button>`,
+    <button class="nav" type="button" data-action="export">${tr("Export tasks, goals, lists and notes")}</button>`,
       );
     case "restore":
       if (desktop) restore(key, persian());

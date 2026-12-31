@@ -15,3 +15,5 @@ Each unique goal and date pair contributes once to the color in [Today’s activ
 ## Implementation and checks
 
 See `goalForm`, `dailyCard`, `dailySection`, `earned` and `checkDay` in [app.js](../web/app.js). Check in once, reload and verify that another click cannot advance the same goal. Check a different goal on the same day. Verify both histories independently and inspect the [calendar and streaks](streaks.md).
+
+Choose **Add note** on a goal to attach [notes](notes.md) without changing progress. Deleting the goal keeps the notes in Notes.

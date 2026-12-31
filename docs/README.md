@@ -6,6 +6,7 @@
 
 - [Weekly activity and daily time](activity.md)
 - [Tasks and lists](tasks.md)
+- [Notes](notes.md)
 - [Time goals](time-goals.md)
 - [Daily goals](daily-goals.md)
 - [Check-in calendar and streaks](streaks.md)

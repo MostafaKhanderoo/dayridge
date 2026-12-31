@@ -101,3 +101,11 @@ Expanded the single project overview into [section guides](README.md) under docs
 ## 2026-12-29 · Public source snapshot
 
 Moved the optional Pages workflow to [a sample](pages.yml) for public distribution because automation permission was unavailable. The [publishing guide](publishing.md) explains activation. Release builds and their checks are unchanged. Git history prior to this snapshot remains local.
+
+## 2027-01-01 · Notes for each planner
+
+Previously there was no dedicated notebook. Version 1.3.0 adds searchable [Notes](notes.md) to the sidebar and to [time](time-goals.md) and [daily goals](daily-goals.md). Goal removal preserves the writing. Existing [profiles](profiles.md) start with no notes. [Backups](storage.md) include them.
+
+Changed web/app.js, style.css, persian.js, pomodoro.js (timer rendering on Notes) and storage.js, both npm version files and android/AndroidManifest.xml (code 6). Updated README, guide index and [Windows](windows.md) and [Android](android.md) instructions.
+
+The build, tests/planner.mjs at 390 and 1280 pixels, tests/windows-import.mjs, installer self-test and Android signing comparison passed. Pages build 86e58dc passed local and live phone layout and offline checks via tests/iphone.mjs. Live WebKit also retained a note across reload. Relative links and diff checks passed. Phone checks used emulation. The packaged builds require a separate GitHub release.

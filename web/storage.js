@@ -56,9 +56,9 @@ export function validate(data, key = planner) {
     );
     return;
   }
-  const { tasks, lists, goals = [], pomodoro: p } = data;
-  check([tasks, lists, goals].every(Array.isArray));
-  const records = [...tasks, ...lists, ...goals];
+  const { tasks, lists, goals = [], notes = [], pomodoro: p } = data;
+  check([tasks, lists, goals, notes].every(Array.isArray));
+  const records = [...tasks, ...lists, ...goals, ...notes];
   check(
     records.every((r) => id(r.id)) &&
       new Set(records.map((r) => r.id)).size === records.length,
@@ -69,6 +69,15 @@ export function validate(data, key = planner) {
     if (g.type === "daily")
       check(Array.isArray(g.dates) && g.dates.every(validDate));
     else check(g.type === undefined || g.type === "time");
+  }
+  for (const n of notes) {
+    check(
+      typeof n.title === "string" &&
+        name(n.body) &&
+        natural(n.updatedAt) &&
+        n.updatedAt <= 8640000000000000,
+    );
+    check(n.goal === "" || goals.some((g) => g.id === n.goal));
   }
   for (const t of tasks) {
     check(name(t.title) && validDate(t.date) && typeof t.done === "boolean");
@@ -114,11 +123,18 @@ export async function restore(key = planner, fa = false) {
       const summary =
         key === planner
           ? fa
-            ? data.tasks.length + " کار، " + (data.goals?.length ?? 0) + " هدف"
+            ? data.tasks.length +
+              " کار، " +
+              (data.goals?.length ?? 0) +
+              " هدف، " +
+              (data.notes?.length ?? 0) +
+              " یادداشت"
             : data.tasks.length +
               " tasks, " +
               (data.goals?.length ?? 0) +
-              " goals"
+              " goals, " +
+              (data.notes?.length ?? 0) +
+              " notes"
           : "Stopwatch";
       if (
         !confirm(

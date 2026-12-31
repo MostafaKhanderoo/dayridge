@@ -533,6 +533,56 @@ try {
     await summary("3 / 3 days · Goal reached");
     assert(await checkIn.isDisabled());
     await page.screenshot({ path: "screenshots/daily" + width + ".png" });
+    await click("[data-action=newNote]");
+    const dailyId = await field("goal");
+    assert(dailyId);
+    await page.fill("[name=body]", "   ");
+    await submit();
+    assert(await page.locator("#noteError").isVisible());
+    await page.fill("[name=body]", "Walk outdoors before breakfast.");
+    await submit();
+    await summary("3 / 3 days · Goal reached");
+    assert.equal(await page.locator(".noteCard").count(), 1);
+    const openNotes = async () => {
+      await sidebar();
+      await click('aside [data-id="Notes"]');
+    };
+    await openNotes();
+    await click("[data-action=newNote]");
+    assert.equal(await field("goal"), "");
+    await page.fill("[name=noteTitle]", "Reading list");
+    await page.fill("[name=body]", "Chapter <one>\nChapter two");
+    await submit();
+    await page.reload();
+    await openNotes();
+    assert.equal(await page.locator(".noteCard").count(), 2);
+    await page.screenshot({
+      path: "screenshots/notes" + width + ".png",
+      fullPage: true,
+    });
+    await page.keyboard.press("Control+k");
+    await page.fill("dialog input[type=search]", "Chapter two");
+    await click("#results [data-action=editNote]");
+    assert.equal(await field("body"), "Chapter <one>\nChapter two");
+    const timeId = (await planner()).goals.find((g) => g.type !== "daily").id;
+    await page.selectOption("dialog [name=goal]", timeId);
+    await submit();
+    await sidebar();
+    await click('aside [data-id="' + timeId + '"]');
+    assert.equal(
+      await page.locator(".noteCard strong").innerText(),
+      "Reading list",
+    );
+    await click("[data-action=goalEdit]");
+    await click("[data-action=removeGoal]");
+    await submit();
+    assert.equal((await planner()).notes[0].goal, "");
+    await openNotes();
+    await click(".noteCard");
+    page.once("dialog", (d) => d.accept());
+    await click("[data-action=deleteNote]");
+    assert.equal((await planner()).notes.length, 1);
+    assert.equal((await planner()).notes[0].goal, dailyId);
     const originalProfile = await page.evaluate(() =>
       localStorage.getItem("dayridge-v1"),
     );
@@ -543,6 +593,10 @@ try {
     await page.waitForSelector(".empty");
     assert.deepEqual(await activity.allTextContents(), Array(7).fill("0"));
     assert.equal(await page.locator("article").count(), 0);
+    await openNotes();
+    assert.equal(await page.locator(".noteCard").count(), 0);
+    await sidebar();
+    await click('aside [data-id="Today"]');
     await click("[data-action=add]");
     await page.fill("[name=title]", "Only in second planner");
     await submit();

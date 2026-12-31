@@ -93,14 +93,16 @@ export function createPomodoro({
         .replace(/\d/g, (d) => num(+d));
     const clock = digits(Math.floor(seconds / 60)) + ":" + digits(seconds % 60);
     const launcher = document.querySelector('[data-pomo="open"]');
+    const title =
+      tr("Pomodoro") +
+      (active()
+        ? " · " + tr(p.phase === "focus" ? "Focus" : "Break") + " " + clock
+        : "");
     if (launcher) {
       launcher.classList.toggle("active", active());
-      launcher.title =
-        tr("Pomodoro") +
-        (active()
-          ? " · " + tr(p.phase === "focus" ? "Focus" : "Break") + " " + clock
-          : "");
+      launcher.title = title;
     }
+    if (active()) document.title = title + " | Dayridge";
     const panel = visible();
     if (!panel) return;
     panel.querySelector("[role=timer]").textContent = clock;
@@ -113,9 +115,6 @@ export function createPomodoro({
   }
   function refresh() {
     paint();
-    if (active())
-      document.title =
-        document.querySelector("[data-pomo=open]").title + " | Dayridge";
   }
   function changePhase(phase) {
     Object.assign(state(), { phase, end: null, left: null });

@@ -25,6 +25,8 @@ Completed tasks can include a local YYYY-MM-DD `completedOn` value in planner JS
 
 On [iPhone](iphone.md) open the installed Home Screen icon before creating records. Its local storage can differ from Safari. The offline cache contains app assets only. It does not back up tasks.
 
-Use **Settings → Export tasks, goals and lists** to download `dayridge-YYYY-MM-DD.json`. This is a readable copy of the planner database. Treat it as private because it can contain personal notes. Export laps from the [stopwatch](stopwatch.md) before saving or resetting.
+Use **Settings → Export tasks, goals, lists and notes** to download `dayridge-YYYY-MM-DD.json`. This is a readable copy of the planner database. Treat it as private because it can contain personal notes. Export laps from the [stopwatch](stopwatch.md) before saving or resetting.
 
 In a temporary profile, create a goal, check in, change theme and reload. Compare the JSON with the visible records. Confirm the separate stopwatch session is absent from JSON. Never clear a real profile to test first launch.
+
+[Notes](notes.md) are included in each planner backup. Windows shows the note count before replacement and rejects broken goal links. A backup without notes restores an empty notebook.

@@ -4,7 +4,7 @@
 
 Open the sidebar and select **Default profile** (نمایه پیش‌فرض) above Settings. Enter a unique name up to 32 characters and select **Create profile**. To return, open the active name and select another profile. The current profile is checked. Save drafts before switching because the app reloads. Pause timers before switching if you want to stop elapsed time.
 
-A new planner starts with no tasks, lists, goals or timer sessions. It copies the current theme and language once. Each planner then keeps its own preferences, Pomodoro sessions, stopwatch laps and check-ins. If Alex checked in on 12 of 50 days, Sam starts with no goal and Alex still has 12 when switching back. Exports and Windows imports affect the selected planner. There is no profile deletion control.
+A new planner starts with no tasks, lists, goals, [notes](notes.md) or timer sessions. It copies the current theme and language once. Each planner then keeps its own preferences, Pomodoro sessions, stopwatch laps and check-ins. If Alex checked in on 12 of 50 days, Sam starts with no goal and Alex still has 12 when switching back. Exports and Windows imports affect the selected planner. There is no profile deletion control.
 
 Profiles organize a shared device. Anyone with access to the unlocked app can switch profiles. For privacy, use separate operating system or browser accounts. There is no login, cloud database or cross-device sync. The default profile and all new profiles start empty. Older profiles are [cleaned up](storage.md) individually when opened.
 

@@ -1,4 +1,23 @@
 export default {
+  "All notes": "همه یادداشت‌ها",
+  "Add note": "افزودن یادداشت",
+  "Edit note": "ویرایش یادداشت",
+  "Title (optional)": "عنوان (اختیاری)",
+  Note: "یادداشت",
+  "Write a note…": "یادداشت بنویسید…",
+  "No notes yet. Add your first note above.":
+    "هنوز یادداشتی ندارید. اولین یادداشت را اضافه کنید.",
+  "Write something before saving your note.":
+    "پیش از ذخیره، متن یادداشت را بنویسید.",
+  "Save note": "ذخیره یادداشت",
+  "Delete note": "حذف یادداشت",
+  "Delete this note permanently?": "این یادداشت برای همیشه حذف شود؟",
+  "Linked notes will stay in Notes.":
+    "یادداشت‌های مرتبط در بخش یادداشت‌ها باقی می‌مانند.",
+  "Search tasks and notes": "جستجو در کارها و یادداشت‌ها",
+  "No matching tasks or notes": "کار یا یادداشتی پیدا نشد",
+  "Could not save your changes. Check available storage and try again.":
+    "تغییرات ذخیره نشد. فضای خالی دستگاه را بررسی و دوباره تلاش کنید.",
   "Weekly activity": "فعالیت هفتگی",
   "Previous week": "هفته قبل",
   "Next week": "هفته بعد",
@@ -195,7 +214,7 @@ export default {
   "Edit task": "ویرایش کار",
   "Task name": "نام کار",
   "What needs doing?": "چه کاری باید انجام شود؟",
-  Notes: "یادداشت",
+  Notes: "یادداشت‌ها",
   "Add details…": "جزئیات را بنویسید…",
   Date: "تاریخ",
   "Start time": "زمان شروع",
@@ -216,7 +235,8 @@ export default {
   "All lists": "همهٔ فهرست‌ها",
   "Tasks and goals are saved in this browser on this device. Clearing site data removes them.":
     "کارها و هدف‌ها در همین مرورگر و دستگاه ذخیره می‌شوند. پاک کردن داده‌های سایت آن‌ها را حذف می‌کند.",
-  "Export tasks, goals and lists": "دریافت فایل کارها، هدف‌ها و فهرست‌ها",
+  "Export tasks, goals, lists and notes":
+    "دریافت فایل کارها، هدف‌ها، فهرست‌ها و یادداشت‌ها",
   Undo: "بازگردانی",
   "Storage unavailable. Changes are temporary.":
     "ذخیره‌سازی در دسترس نیست. تغییرات موقتی هستند.",
