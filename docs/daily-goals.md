@@ -6,7 +6,7 @@ Choose **Add goal → Daily goal**, name the activity and enter a positive whole
 
 ## One check-in per day
 
-Each unique goal and date pair also counts once in [Today’s activity](activity.md). Different goals can contribute on the same day.
+Each unique goal and date pair contributes once to the color in [Today’s activity](activity.md). Check-ins appear separately from completed tasks and add no time.
 
 - Each daily goal has its own `dates` array of local YYYY-MM-DD values. The control disables after today's check-in or when the target is reached. The `checkDay` handler also checks the goal type, date and target before writing.
 - The total is the number of unique dates. Missing days never subtract from it. Changing the target preserves history. A completed goal remains on Today if checked today and can still be opened from the goals navigation later.

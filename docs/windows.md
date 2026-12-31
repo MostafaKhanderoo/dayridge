@@ -21,6 +21,6 @@ If a write warning appears, export any changes before closing and check free spa
 
 ## Update or remove
 
-For the 1.1.0 [activity update](activity.md), close every open copy, run the new installer and use its refreshed Start menu shortcut to launch the new build. No data migration is needed.
+For the 1.2.0 [weekly navigation and daily time update](activity.md), close every open copy, run the new installer and use its refreshed Start menu shortcut to launch the new build. No data migration is needed.
 
 Close Dayridge before rerunning [Setup](../windows/Setup.cs). Each installation extracts a fresh build under `%LOCALAPPDATA%\Programs\Dayridge` and updates the Start menu shortcut. Older builds remain there. To remove the app manually, close it and remove that program folder and Dayridge shortcut. Keep the separate data directory. No automatic updates or cloud account are involved.

@@ -15,6 +15,8 @@ These are the Default profile keys. [Additional profiles](profiles.md) use the s
 
 ## Export and checks
 
+Tasks may include a `loggedDays` object mapping local YYYY-MM-DD dates to saved timer minutes. [storage.js](../web/storage.js) checks valid dates, nonnegative whole minutes and a sum no greater than the task duration. Older files remain valid without it. The selected week is temporary and is not exported.
+
 Completed tasks can include a local YYYY-MM-DD `completedOn` value in planner JSON. Existing exports without it remain valid. See [activity](activity.md) for how scheduled dates are used when completion dates are missing.
 
 On [iPhone](iphone.md) open the installed Home Screen icon before creating records. Its local storage can differ from Safari. The offline cache contains app assets only. It does not back up tasks.

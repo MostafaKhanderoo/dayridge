@@ -130,9 +130,13 @@ export function createPomodoro({
       t.title = taskName(t);
       t.sample = false;
       t.focusMinutes = (t.focusMinutes || 0) + spent;
+      const date = day();
+      t.loggedDays ??= {};
+      t.loggedDays[date] = (t.loggedDays[date] || 0) + spent;
+      const logged = Object.values(t.loggedDays).reduce((a, b) => a + b, 0);
       t.duration = t.done
         ? (t.duration || 0) + spent
-        : Math.max(t.duration || 0, t.focusMinutes);
+        : Math.max(t.duration || 0, t.focusMinutes, logged);
       message =
         tr("Focus saved") + " · " + duration(spent) + " · " + escape(t.title);
     } else if (focus && p.task && !t)

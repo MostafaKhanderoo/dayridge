@@ -6,7 +6,7 @@ Dayridge is a daily planner for iPhone, Windows, Android and the web. Organize t
 
 ## Getting started
 
-- **See your week.** On Today, tap any of the [last seven days](docs/activity.md) to see completed tasks and daily check-ins. Deeper purple means more activity.
+- **See your week.** Use the [weekly activity](docs/activity.md) arrows on Today to browse earlier weeks. Each day shows completed tasks and time spent in hours and minutes. Tap a date for the breakdown.
 - **Plan your day.** Choose **Add task** to schedule something. Use **Add goal** to track a time target or check in once a day.
 - **Share a device.** Select **Default profile** above Settings to create a separate planner. Anyone using the unlocked app can switch profiles.
 - **Keep a backup.** Your data stays on this device. Export each planner from Settings before clearing data or uninstalling.

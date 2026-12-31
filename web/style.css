@@ -268,12 +268,44 @@ h1 {
 .week {
   margin-top: 21px;
 }
-.week > div:first-child {
+.weekHeader {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 6px;
   margin-bottom: 11px;
+}
+.weekNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+.weekNav button {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 36px;
+}
+.weekNav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+.weekNav small {
+  text-align: center;
+}
+.activityLog small {
+  margin-inline-start: auto;
+  color: var(--purple);
+  flex: none;
+}
+.dayTime {
+  font-size: 13px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 .week h2 {
   font-size: 15px;
@@ -304,6 +336,10 @@ h1 {
   color: var(--purple);
 }
 .activityDay span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   width: 92%;
   font-weight: 650;
   line-height: 26px;
@@ -349,6 +385,21 @@ h1 {
   flex: none;
 }
 @media (max-width: 600px) {
+  .weekNav {
+    gap: 3px;
+  }
+  .weekNav .icon {
+    width: 36px;
+  }
+  .dayTime {
+    font-size: 12px;
+  }
+  .activityDay span {
+    gap: 1px;
+  }
+  .activityDay span svg {
+    width: 11px;
+  }
   .activityDay {
     font-size: 12px;
     gap: 5px;

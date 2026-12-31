@@ -1,5 +1,11 @@
 # Dayridge change history
 
+## 2026-12-31 · Browse past weeks and see daily time
+
+[Weekly activity](activity.md) now supports previous and next ranges, a return to Today and hours and minutes beside completed task counts. Check-ins remain in the activity color and detail dialog. Updated web/app.js, style.css and persian.js. Linked sessions now store optional dated minutes through app.js and pomodoro.js, validated by storage.js. Older session dates cannot be reconstructed. Updated the guides, README screenshot, Android manifest and package versions.
+
+The browser suite in tests/planner.mjs passed navigation, cross-week time allocation, check-ins, Persian formatting and mobile layout. Pages deployed 9963cdb. Live WebKit navigation and offline reload passed. Windows self-test and simulated imports passed. Android signing matched the previous release. No physical phone installation was tested.
+
 ## 2026-12-31 · Seven-day activity
 
 Today now includes a rolling [activity strip](activity.md) below the banner. web/app.js records local completion dates and combines completed tasks with daily check-ins. web/storage.js accepts the optional date so older exports still load. Older dates based on schedules are marked ≈. Updated web/style.css, web/persian.js, tests/planner.mjs, the screenshot, feature guides, README, npm metadata and Android manifest for 1.1.0.

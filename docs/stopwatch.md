@@ -6,6 +6,8 @@ Open the stopwatch icon in the task toolbar. The dialog starts closed. Closing i
 
 ## Timing and recording
 
+Saving to a task also records the rounded minutes on the save date in [weekly activity](activity.md). Add preserves previous dated sessions. Replace assigns the replacement duration to the save date.
+
 Saving a session with **Mark as completed** adds one [activity](activity.md) entry if the task was open. Adding time to a completed task does not move its completion date.
 
 Start, pause and resume with the controls or Space in the stopwatch view. Press L to record a lap. The display includes hundredths, current lap, splits, cumulative elapsed times and average lap. Green and red identify shortest and longest laps. Export CSV before saving or resetting to keep a millisecond record.

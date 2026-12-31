@@ -6,6 +6,8 @@ Use the tomato icon beside the stopwatch. Set focus and break lengths independen
 
 ## Time accounting
 
+New linked focus intervals add their whole minutes to [daily time](activity.md) when saved. The duration of an open task expands if needed to fit the combined recorded stopwatch and focus minutes. Breaks never appear in daily time.
+
 - Finishing focus saves whole elapsed minutes to the linked task. **Finish early** can save time after the first full minute. Breaks, discarded time and unlinked sessions add nothing. If the task was deleted, the app reports that no time was added.
 - On an open task, accumulated focus can extend its duration. On an already completed task, additional focus extends the duration by the full session. See [Time goals](time-goals.md) for how totals avoid double counting.
 - Completing focus switches to break and vice versa. Pausing, resetting and finishing early do not trigger automatic playback or automatic starts.

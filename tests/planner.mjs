@@ -552,6 +552,8 @@ try {
       title: "Reading " + i,
       done: true,
       date: "2024-02-26",
+      duration: i === 2 ? 90 : 15,
+      ...(i === 2 ? { loggedDays: { "2024-02-21": 25, "2024-02-28": 5 } } : {}),
       ...(i === 0
         ? {}
         : { completedOn: i === 1 ? "2024-02-27" : "2024-02-28" }),
@@ -561,15 +563,49 @@ try {
   await small.reload();
   await small.waitForSelector(".activityDay");
   assert.deepEqual(await small.locator(".activityDay span").allTextContents(), [
-    "1",
+    "0",
     "0",
     "0",
     "0",
     "≈1",
     "1",
-    "5",
+    "4",
   ]);
+  const times = small.locator(".dayTime");
+  assert.deepEqual(await times.allTextContents(), [
+    "0:00",
+    "0:00",
+    "0:00",
+    "0:00",
+    "0:15",
+    "0:15",
+    "1:50",
+  ]);
+  const week = (direction) =>
+    small.locator(`.weekNav [data-id="${direction}"]`);
+  assert(await week("next").isDisabled());
   await small.screenshot({ path: "screenshots/week.png" });
+  await week("previous").click();
+  assert.equal(await times.last().innerText(), "0:25");
+  assert.equal(
+    await small.locator(".activityDay time").last().getAttribute("datetime"),
+    "2024-02-21",
+  );
+  assert.equal(await small.locator(".activityDay[aria-current]").count(), 0);
+  await week("previous").click();
+  await week("next").click();
+  assert.equal(await times.last().innerText(), "0:25");
+  await week("current").click();
+  assert.equal(await times.last().innerText(), "1:50");
+  await small.click("header [data-action=language]");
+  assert.equal(await times.last().innerText(), "۱:۵۰");
+  await week("previous").click();
+  assert.equal(await times.last().innerText(), "۰:۲۵");
+  assert(
+    await small.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
   await small.evaluate(() => localStorage.removeItem("dayridge-v1"));
   await small.reload();
   const tap = (selector) => small.locator(selector).click();

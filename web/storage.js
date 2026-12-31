@@ -76,6 +76,19 @@ export function validate(data, key = planner) {
     check(!t.time || /^([01]\d|2[0-3]):[0-5]\d$/.test(t.time));
     check(!t.notes || typeof t.notes === "string");
     check(natural(t.duration ?? 0) && natural(t.focusMinutes ?? 0));
+    if (t.loggedDays !== undefined) {
+      check(
+        t.loggedDays &&
+          typeof t.loggedDays === "object" &&
+          !Array.isArray(t.loggedDays),
+      );
+      let total = 0;
+      for (const [date, minutes] of Object.entries(t.loggedDays)) {
+        check(validDate(date) && natural(minutes));
+        total += minutes;
+      }
+      check(total <= (t.duration || 0));
+    }
     check(!t.goal || goals.some((g) => g.id === t.goal && g.type !== "daily"));
     check(!t.list || lists.some((l) => l.id === t.list));
   }

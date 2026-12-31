@@ -1,9 +1,16 @@
 export default {
+  "Weekly activity": "فعالیت هفتگی",
+  "Previous week": "هفته قبل",
+  "Next week": "هفته بعد",
+  "tasks completed": "کار انجام‌شده",
+  "check-ins": "ثبت روزانه",
   "Tasks and check-ins": "کارها و ثبت‌های روزانه",
   "Last 7 days": "۷ روز گذشته",
   "Includes estimated dates": "شامل تاریخ‌های تقریبی",
-  "≈ Scheduled date used because the completion date was not recorded.": "≈ چون تاریخ انجام ثبت نشده، تاریخ برنامه‌ریزی نمایش داده شده است.",
-  "No completed tasks or check-ins.": "کاری انجام نشده و هدف روزانه‌ای ثبت نشده است.",
+  "≈ Scheduled date used because the completion date was not recorded.":
+    "≈ چون تاریخ انجام ثبت نشده، تاریخ برنامه‌ریزی نمایش داده شده است.",
+  "No completed tasks or check-ins.":
+    "کاری انجام نشده و هدف روزانه‌ای ثبت نشده است.",
   "Default profile": "نمایه پیش‌فرض",
   "Local profiles": "نمایه‌های محلی",
   "New profile name": "نام نمایه جدید",

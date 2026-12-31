@@ -479,6 +479,9 @@ function logSession(ms, stamp, consume) {
       task.title = taskName(task);
       task.sample = false;
       task.duration = minutes + (data.mode === "add" ? task.duration || 0 : 0);
+      task.loggedDays = data.mode === "add" ? { ...task.loggedDays } : {};
+      const savedDay = day();
+      task.loggedDays[savedDay] = (task.loggedDays[savedDay] || 0) + minutes;
       setCompletion(task, !!data.complete);
       if (task.focusMinutes)
         task.focusMinutes = Math.min(task.focusMinutes, task.duration);
@@ -559,16 +562,32 @@ function setCompletion(task, done) {
   task.done = done;
 }
 
+let weeksBack = 0;
 function activityByDay() {
   const days = new Map(
-    Array.from({ length: 7 }, (_, i) => [iso(shift(noon(today), i - 6)), []]),
+    Array.from({ length: 7 }, (_, i) => [
+      iso(shift(noon(today), i - 6 - weeksBack * 7)),
+      [],
+    ]),
   );
   for (const task of db.tasks) {
-    if (!task.done || task.sample) continue;
-    days.get(task.completedOn || task.date)?.push({
-      name: taskName(task),
-      estimated: !task.completedOn,
-    });
+    if (task.sample) continue;
+    const completion = task.done && (task.completedOn || task.date);
+    // Dated sessions already form part of the task duration.
+    let remaining = task.duration || 0;
+    const logged = task.loggedDays || {};
+    for (const [date, minutes] of Object.entries(logged)) {
+      remaining -= minutes;
+      if (date !== completion)
+        days.get(date)?.push({ name: taskName(task), minutes });
+    }
+    if (completion)
+      days.get(completion)?.push({
+        name: taskName(task),
+        estimated: !task.completedOn,
+        completed: true,
+        minutes: remaining + (logged[completion] || 0),
+      });
   }
   for (const goal of db.goals) {
     if (goal.type !== "daily") continue;
@@ -579,12 +598,25 @@ function activityByDay() {
   return days;
 }
 
+function activityTotals(items) {
+  const count = items.filter((item) => item.completed).length;
+  const checks = items.filter((item) => item.daily).length;
+  const minutes = items.reduce((sum, item) => sum + (item.minutes || 0), 0);
+  const summary = [
+    num(count) + " " + tr("tasks completed"),
+    num(checks) + " " + tr("check-ins"),
+    duration(minutes),
+  ].join(" · ");
+  return { count, checks, minutes, summary };
+}
+
 function activityStrip() {
   const days = activityByDay();
   const dates = [...days.keys()].map(noon);
   const range = new Intl.DateTimeFormat(locale(), {
     month: "short",
     day: "numeric",
+    ...(weeksBack ? { year: "numeric" } : {}),
   });
   const weekday = new Intl.DateTimeFormat(locale(), {
     weekday: persian() ? "narrow" : "short",
@@ -595,25 +627,32 @@ function activityStrip() {
     .map((date) => {
       const key = iso(date),
         items = days.get(key),
-        count = items.length;
+        { count, checks, minutes, summary } = activityTotals(items);
       const estimate = items.some((item) => item.estimated);
       const label = [
         full.format(date),
-        tr("Tasks and check-ins"),
-        num(count),
+        summary,
         estimate ? tr("Includes estimated dates") : "",
       ]
         .filter(Boolean)
         .join(" · ");
       return `<button data-action="activity" data-id="${key}" aria-haspopup="dialog"
       aria-label="${label}" title="${label}" ${key === today ? 'aria-current="date"' : ""}
-      class="activityDay level${Math.min(4, count)}">
+      class="activityDay level${Math.min(4, count + checks)}">
       <time datetime="${key}">${weekday.format(date)} <strong>${number.format(date)}</strong></time>
-      <span>${estimate ? "≈" : ""}${num(count)}</span></button>`;
+      <span>${icon(Check, 13)}${estimate ? "≈" : ""}${num(count)}</span>
+      <bdi dir="ltr" class="dayTime">${num(Math.floor(minutes / 60))}:${num(Math.floor((minutes % 60) / 10))}${num(minutes % 10)}</bdi></button>`;
     })
     .join("");
-  return `<section class="week" aria-label="${tr("Last 7 days")}">
-    <div><h2>${tr("Tasks and check-ins")}</h2><small>${range.formatRange(dates[0], dates[6])}</small></div>
+  const arrow = (direction, label, shape, disabled = false) =>
+    `<button type="button" class="icon" data-action="week" data-id="${direction}" aria-label="${tr(label)}" title="${tr(label)}" ${disabled ? "disabled" : ""}>${icon(shape, 18)}</button>`;
+  return `<section class="week" aria-label="${tr("Weekly activity")}">
+    <div class="weekHeader"><h2>${tr("Weekly activity")}</h2>
+    <div class="weekNav">
+    ${weeksBack ? `<button type="button" data-action="week" data-id="current">${tr("Today")}</button>` : ""}
+    ${arrow("previous", "Previous week", persian() ? ChevronRight : ChevronLeft)}
+    <small aria-live="polite">${range.formatRange(dates[0], dates[6])}</small>
+    ${arrow("next", "Next week", persian() ? ChevronLeft : ChevronRight, !weeksBack)}</div></div>
     <div class="activityDays">${cells}</div></section>`;
 }
 
@@ -623,14 +662,17 @@ function showActivity(date) {
   const title = noon(date).toLocaleDateString(locale(), { dateStyle: "full" });
   const rows = items
     .map(
-      (item) => `<li>${icon(item.daily ? Target : Check, 17)}
-    <bdi>${escape(item.name)}${item.estimated ? " ≈" : ""}</bdi></li>`,
+      (
+        item,
+      ) => `<li>${icon(item.daily ? Target : item.completed ? Check : Clock, 17)}
+    <bdi>${escape(item.name)}${item.estimated ? " ≈" : ""}</bdi>
+    <small>${item.daily ? tr("Checked in") : duration(item.minutes)}</small></li>`,
     )
     .join("");
   modal(
     title,
     rows
-      ? `<ul class="activityLog">${rows}</ul>${items.some((item) => item.estimated) ? `<p>${tr("≈ Scheduled date used because the completion date was not recorded.")}</p>` : ""}`
+      ? `<p>${activityTotals(items).summary}</p><ul class="activityLog">${rows}</ul>${items.some((item) => item.estimated) ? `<p>${tr("≈ Scheduled date used because the completion date was not recorded.")}</p>` : ""}`
       : `<p>${tr("No completed tasks or check-ins.")}</p>`,
   );
 }
@@ -821,6 +863,17 @@ function taskForm(t) {
       };
       if (task.focusMinutes)
         task.focusMinutes = Math.min(task.focusMinutes, task.duration);
+      if (task.loggedDays) {
+        let left = task.duration;
+        task.loggedDays = { ...task.loggedDays };
+        for (const date of Object.keys(task.loggedDays).sort()) {
+          if (!left) delete task.loggedDays[date];
+          else {
+            task.loggedDays[date] = Math.min(left, task.loggedDays[date]);
+            left -= task.loggedDays[date];
+          }
+        }
+      }
       if (t) Object.assign(t, task);
       else db.tasks.unshift(task);
       if (!matches(task, view) || (filter && task.list !== filter)) {
@@ -925,6 +978,7 @@ document.addEventListener("click", (e) => {
       );
       return;
     case "view":
+      weeksBack = 0;
       view = value;
       filter = "";
       close();
@@ -998,6 +1052,16 @@ document.addEventListener("click", (e) => {
           finish();
         },
       );
+    case "week": {
+      weeksBack =
+        value === "current"
+          ? 0
+          : Math.max(0, weeksBack + (value === "previous" ? 1 : -1));
+      $(".week").outerHTML = activityStrip();
+      const next = weeksBack === 0 ? "previous" : value;
+      $(`.weekNav [data-id="${next}"]`).focus({ preventScroll: true });
+      return;
+    }
     case "activity":
       return showActivity(value);
     case "toggle":

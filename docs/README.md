@@ -4,7 +4,7 @@
 
 ## Planning
 
-- [Seven-day activity](activity.md)
+- [Weekly activity and daily time](activity.md)
 - [Tasks and lists](tasks.md)
 - [Time goals](time-goals.md)
 - [Daily goals](daily-goals.md)

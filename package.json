@@ -1,6 +1,6 @@
 {
   "name": "dayridge",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "scripts": {
     "test": "node tests/planner.mjs",
     "dev": "vite web",
