@@ -2,6 +2,12 @@
 
 [All guides](README.md) · [Storage](storage.md)
 
+**[Install Dayridge on iPhone](https://mostafakhanderoo.github.io/dayridge/)**
+
+If you're reading this on a computer, scan the code with your iPhone camera. It opens the same public app.
+
+<img src="iphone-qr.png" width="205" alt="QR code for the Dayridge iPhone web app">
+
 1. Open [Dayridge](https://mostafakhanderoo.github.io/dayridge/) in Safari while online. The public app requires no sign-in. If the link opens inside another app, copy it into Safari.
 2. Tap Share, then **Add to Home Screen**. If hidden, use Edit Actions. Turn on **Open as Web App** when offered and tap **Add**. See [Apple’s instructions](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27).
 3. Launch the icon while online and let the planner load before going offline. Use the installed icon consistently for your records.

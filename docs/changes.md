@@ -1,5 +1,9 @@
 # Dayridge change history
 
+## 2026-12-31 · iPhone installation links
+
+Renamed the generic web link in the README downloads table to **Install on iPhone** and added a collapsible QR code. Updated the [iPhone guide](iphone.md), [publishing instructions](publishing.md) and 1.2.0 release instructions. An independent reader decoded docs/iphone-qr.png to the public Pages address. The live manifest, phone layout and offline reload passed in Chrome. This documentation change leaves the binaries and stored data unchanged.
+
 ## 2026-12-31 · Browse past weeks and see daily time
 
 [Weekly activity](activity.md) now supports previous and next ranges, a return to Today and hours and minutes beside completed task counts. Check-ins remain in the activity color and detail dialog. Updated web/app.js, style.css and persian.js. Linked sessions now store optional dated minutes through app.js and pomodoro.js, validated by storage.js. Older session dates cannot be reconstructed. Updated the guides, README screenshot, Android manifest and package versions.

@@ -17,8 +17,17 @@ Dayridge is a daily planner for iPhone, Windows, Android and the web. Organize t
 
 | Platform | Requirements | Latest version |
 | --- | --- | --- |
-| [iPhone](docs/iphone.md) | Safari → Share → Add to Home Screen | [Open Dayridge](https://mostafakhanderoo.github.io/dayridge/) |
+| [iPhone](docs/iphone.md) | Safari → Share → Add to Home Screen → Add | [**Install on iPhone**](https://mostafakhanderoo.github.io/dayridge/) |
 | [Windows x64](docs/windows.md) | Microsoft Edge WebView2 | [Download installer (.exe)](https://github.com/MostafaKhanderoo/dayridge/releases/latest/download/Dayridge-Setup-x64.exe) |
 | [Android](docs/android.md) | Android 10 or later | [Download app (.apk)](https://github.com/MostafaKhanderoo/dayridge/releases/latest/download/Dayridge.apk) |
+
+<details>
+<summary>Scan with your iPhone camera to install</summary>
+
+<a href="https://mostafakhanderoo.github.io/dayridge/"><img src="docs/iphone-qr.png" width="205" alt="Open Dayridge in Safari"></a>
+
+Open the link in Safari, tap **Share → Add to Home Screen**, enable **Open as Web App** if offered and tap **Add**. [iPhone installation guide](docs/iphone.md)
+
+</details>
 
 The Windows installer is unsigned. The Android APK is signed. [All versions and checksums](https://github.com/MostafaKhanderoo/dayridge/releases)

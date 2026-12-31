@@ -12,6 +12,8 @@ The Pages workflow publishes only the web build. Each installation uses [local p
 
 ## Manual publishing
 
+Keep the **Install on iPhone** link and [QR code](iphone-qr.png) pointed at the public Pages URL in the README and release notes. The QR image is a shortcut to the [Home Screen app](iphone.md). Windows and Android have separate installer files.
+
 1. Confirm the intended GitHub repository and authenticated access. Check `git remote -v` before pushing. Keep this project separate from the older Bash project.
 2. Run the [build and tests](development.md). Review and commit the source and matching documentation. Push the reviewed revision to the intended repository.
 3. Publish only the contents of dist/ and an empty .nojekyll file to gh-pages. Preserve its history. Wait for the Pages deployment to finish. Run node tests/iphone.mjs to check the published app.
