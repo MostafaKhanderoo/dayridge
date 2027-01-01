@@ -216,6 +216,8 @@ try {
     await submit();
     await summary("۰ دقیقه / ۱۵ دقیقه");
     await click("[data-action=goalEdit]");
+    await click('[aria-label="افزایش دقیقه"]');
+    assert.equal(await field("minutes"), "۱۶");
     await click("[data-action=removeGoal]");
     await submit();
     await lang();
@@ -262,6 +264,14 @@ try {
     await submit();
     await summary("0m / 300h");
     await click(".circle");
+    await summary("1h / 300h");
+    await click("[data-action=goalEdit]");
+    await click('[aria-label="Increase hours"]');
+    await submit();
+    await summary("1h / 301h");
+    await click("[data-action=goalEdit]");
+    await click('[aria-label="Decrease hours"]');
+    await submit();
     await summary("1h / 300h");
     await click(".title");
     await page.fill("[name=minutes]", "30");
@@ -529,6 +539,11 @@ try {
     assert.equal(await page.locator(".history span").count(), 3);
     await click("[data-action=goalEdit]");
     await page.fill("[name=days]", "3");
+    await click('[aria-label="Decrease days"]');
+    await submit();
+    await summary("3 / 2 days · Goal reached");
+    await click("[data-action=goalEdit]");
+    await click('[aria-label="Increase days"]');
     await submit();
     await summary("3 / 3 days · Goal reached");
     assert(await checkIn.isDisabled());

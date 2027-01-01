@@ -109,3 +109,9 @@ Previously there was no dedicated notebook. Version 1.3.0 adds searchable [Notes
 Changed web/app.js, style.css, persian.js, pomodoro.js (timer rendering on Notes) and storage.js, both npm version files and android/AndroidManifest.xml (code 6). Updated README, guide index and [Windows](windows.md) and [Android](android.md) instructions.
 
 The build, tests/planner.mjs at 390 and 1280 pixels, tests/windows-import.mjs, installer self-test and Android signing comparison passed. Pages build 86e58dc passed local and live phone layout and offline checks via tests/iphone.mjs. Live WebKit also retained a note across reload. Relative links and diff checks passed. Phone checks used emulation. The packaged builds require a separate GitHub release.
+
+## 2027-01-01 · Adjust goal targets one unit at a time
+
+Previously the goal editor relied on numeric entry and browser controls. Added explicit minus and plus buttons for [hours and minutes](time-goals.md) and [days](daily-goals.md) in new and existing goals. Only the target changes on save. No storage migration is needed.
+
+Updated web/app.js, web/style.css, web/persian.js, tests/planner.mjs, README and the goal and [validation](validation.md) guides. The local build and browser suite passed at 1280 and 390 pixels, including Persian minute adjustment, retained time credit, check-ins above target, leap day and Nowruz. Physical devices and native packaging were outside this local web check. No release was published.

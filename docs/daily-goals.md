@@ -4,6 +4,12 @@
 
 Choose **Add goal → Daily goal**, name the activity and enter a positive whole number of days (up to six digits). For a 50-day exercise goal, check in directly on Today or open the goal and select **Check in**. There is no need to create 50 tasks.
 
+## Adjust the target
+
+Open the goal from the sidebar, select the pencil and use **−** or **+** beside **Target days**. Each press changes the target by one within 1–999999 days. You can also type a number. Select **Save changes** to apply it or **Cancel** to discard it.
+
+With three check-ins, reducing the target to two shows 3 / 2 days and marks the goal reached. Increasing it to four restores 3 / 4 days. The same dates and streaks remain, and today's check-in still counts only once.
+
 ## One check-in per day
 
 Each unique goal and date pair contributes once to the color in [Today’s activity](activity.md). Check-ins appear separately from completed tasks and add no time.

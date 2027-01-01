@@ -310,6 +310,38 @@ function dailySection(goal) {
      : ""
  }</section>`;
 }
+function targetControls(input, decrease, increase) {
+  const label = input.parentElement;
+  const group = document.createElement("div");
+  group.className = "targetControls";
+  input.id = label.htmlFor = "target-" + input.name;
+  label.after(group);
+  const min = input.name === "days" ? 1 : 0;
+  const max = Number(input.max || 999999);
+  function stepButton(delta, title) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = delta < 0 ? "−" : "+";
+    button.setAttribute("aria-label", tr(title));
+    button.setAttribute("aria-controls", input.id);
+    button.onclick = () => {
+      const value = readNumber(input.value);
+      if (!Number.isInteger(value) || input.validity.badInput) {
+        input.reportValidity();
+        return;
+      }
+      input.value = num(Math.max(min, Math.min(max, value + delta)));
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    return button;
+  }
+  group.append(stepButton(-1, decrease), input, stepButton(1, increase));
+  const wrapper = document.createElement("div");
+  wrapper.className = "targetField";
+  label.before(wrapper);
+  wrapper.append(label, group);
+}
+
 function goalForm(g) {
   modal(
     g ? "Edit goal" : "New goal",
@@ -343,6 +375,10 @@ function goalForm(g) {
       finish();
     },
   );
+  const inputs = dialog.querySelector("form").elements;
+  targetControls(inputs.hours, "Decrease hours", "Increase hours");
+  targetControls(inputs.minutes, "Decrease minutes", "Increase minutes");
+  targetControls(inputs.days, "Decrease days", "Increase days");
   function switchType() {
     const daily = g
       ? g.type === "daily"

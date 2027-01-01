@@ -1432,6 +1432,44 @@ kbd {
     padding: 6px;
   }
 }
+.targetField {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.targetField label {
+  margin-bottom: 7px;
+}
+.targetControls {
+  position: relative;
+  direction: ltr;
+}
+.targetControls input {
+  margin: 0;
+  padding-inline: 36px;
+  text-align: center;
+  appearance: textfield;
+}
+.targetControls input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.targetControls button {
+  position: absolute;
+  inset-block: 3px;
+  width: 32px;
+  justify-content: center;
+  color: var(--purple);
+  background: color-mix(in srgb, var(--purple) 10%, transparent);
+  border-radius: 7px;
+  font-size: 20px;
+  padding: 0;
+}
+.targetControls button:first-child { left: 3px; }
+.targetControls button:last-child { right: 3px; }
+.targetControls button:hover { background: var(--line); }
+@media (max-width: 440px) {
+  #timeTarget .pair { display: block; }
+}
 .goalType,
 .history,
 .history span {
