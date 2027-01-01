@@ -115,3 +115,9 @@ The build, tests/planner.mjs at 390 and 1280 pixels, tests/windows-import.mjs, i
 Previously the goal editor relied on numeric entry and browser controls. Added explicit minus and plus buttons for [hours and minutes](time-goals.md) and [days](daily-goals.md) in new and existing goals. Only the target changes on save. No storage migration is needed.
 
 Updated web/app.js, web/style.css, web/persian.js, tests/planner.mjs, README and the goal and [validation](validation.md) guides. The local build and browser suite passed at 1280 and 390 pixels, including Persian minute adjustment, retained time credit, check-ins above target, leap day and Nowruz. Physical devices and native packaging were outside this local web check. No release was published.
+
+## 2027-01-01 · Correct earned progress
+
+Previously only targets could be edited directly. Added [time corrections](time-goals.md) and editable [daily check-ins](daily-goals.md) in web/app.js with web/style.css and web/persian.js. Daily edits recalculate [streaks](streaks.md) and [activity](activity.md). Updated README, [validation](validation.md), [storage](storage.md) and web/storage.js to cover signed corrections and older backups.
+
+The local build and tests/planner.mjs passed at 1280 and 390 pixels, including time increases, decreases, zero, future date blocking, closing and reopening a streak gap, leap day and Nowruz. Reviewed the mobile calendar screenshot. The [Windows import test](../tests/windows-import.mjs) passed with valid and invalid corrections using the simulated bridge. The rebuilt Pages bundle passed tests/iphone.mjs --local for the manifest, sidebar and offline reload. Added [iPhone update instructions](iphone.md). This web deployment uses the existing Pages address. Physical iPhone testing and native release packaging were not run.

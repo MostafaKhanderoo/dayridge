@@ -161,6 +161,9 @@ function duration(total = 0) {
 }
 function earned(goal) {
   if (goal.type === "daily") return new Set(goal.dates).size;
+  return Math.max(0, taskMinutes(goal) + (goal.adjustmentMinutes ?? 0));
+}
+function taskMinutes(goal) {
   return db.tasks.reduce(
     (sum, t) =>
       sum +
@@ -235,9 +238,60 @@ function dailyCard(g) {
  <button class="primary" data-action="checkDay" ${checked || complete ? "disabled" : ""}>${icon(checked || complete ? Check : Plus, 16)}${tr(complete ? "Goal reached" : checked ? "Done today" : "Check in")}</button>
  </article>`;
 }
-function mountHistory(goal) {
-  const root = $("#goalCalendar");
+function adjustProgress(goal) {
+  const daily = goal.type === "daily";
   const dates = new Set(goal.dates);
+  const total = earned(goal);
+  const linked = daily ? 0 : taskMinutes(goal);
+  const delta = goal.adjustmentMinutes || 0;
+  modal(
+    "Adjust progress",
+    `<p><strong>${escape(goal.name)}</strong> · ${goalSummary(goal)}</p>` +
+      (daily
+        ? `<p>${tr("Select dates to add or undo check-ins.")}</p><div id="editDates"></div>`
+        : `<p>${tr("From tasks")} · ${duration(linked)} ${delta ? " · " + tr("Correction") + " " + (delta > 0 ? "+" : "−") + duration(Math.abs(delta)) : ""}</p>
+          <h3>${tr("New total time")}</h3>${fields(total)}
+          <p>${tr("Enter the full amount, including time from tasks. Your target and tasks stay unchanged.")}</p>`),
+    "Save changes",
+    (data) => {
+      const key = daily ? "dates" : "adjustmentMinutes";
+      const previous = goal[key];
+      if (daily) goal.dates = [...dates].sort();
+      else {
+        if (!data.hours && !data.minutes) {
+          const input = dialog.querySelector("[name=hours]");
+          input.setCustomValidity(tr("Enter a total, or type 0 to clear progress."));
+          input.reportValidity();
+          dialog.querySelector("form").oninput = () => input.setCustomValidity("");
+          return;
+        }
+        const minutes = getMinutes(data, false);
+        if (!Number.isSafeInteger(minutes) || minutes < 0) return;
+        if (taskMinutes(goal) !== linked) {
+          alert(tr("Task time changed. Review the updated total and try again."));
+          return adjustProgress(goal);
+        }
+        goal.adjustmentMinutes = minutes - linked;
+      }
+      if (!save()) {
+        goal[key] = previous;
+        return alert(tr("Could not save your changes. Check available storage and try again."));
+      }
+      close();
+      dialog.replaceChildren();
+      render();
+    },
+  );
+  if (daily) mountHistory(goal, dates);
+  else {
+    const inputs = dialog.querySelector("form").elements;
+    targetControls(inputs.hours, "Decrease hours", "Increase hours");
+    targetControls(inputs.minutes, "Decrease minutes", "Increase minutes");
+  }
+}
+function mountHistory(goal, draft) {
+  const root = draft ? $("#editDates") : $("#goalCalendar");
+  const dates = draft || new Set(goal.dates);
   const rtl = persian(),
     { first, move, dayOf } = calendarMath(rtl);
   const start = noon(day());
@@ -258,13 +312,15 @@ function mountHistory(goal) {
   }
   const stat = (shape, label, count) =>
     `<div>${icon(shape, 22)}<div>${tr(label)}<strong>${num(count)} ${tr(count === 1 ? "day" : "days")}</strong></div></div>`;
-  root.innerHTML = `<div class="streaks">${stat(Flame, "Current streak", current)}${stat(Trophy, "Longest streak", longest)}</div>
+  root.innerHTML = `${draft ? '<strong class="draftTotal" aria-live="polite"></strong>' : `<div class="streaks">${stat(Flame, "Current streak", current)}${stat(Trophy, "Longest streak", longest)}</div>`}
  <div class="monthBar"><strong aria-live="polite"></strong><button type="button" class="icon" data-step="-1" aria-label="${tr("Previous month")}">${icon(rtl ? ChevronRight : ChevronLeft)}</button>
  <button type="button" data-step="0">${tr("Today")}</button>
  <button type="button" class="icon" data-step="1" aria-label="${tr("Next month")}">${icon(rtl ? ChevronLeft : ChevronRight)}</button></div>
  <div class="goalGrid"></div><div class="dayKey">${icon(Check, 15)}${tr("Checked in")}</div>`;
   let month = first(start);
   function draw() {
+    if (draft) root.querySelector(".draftTotal").textContent =
+      goalSummary({ ...goal, dates: [...dates] });
     root.querySelector(".monthBar strong").textContent = monthLabel(month);
     const offset = (month.getDay() + (rtl ? 1 : 0)) % 7;
     const next = move(month, 1);
@@ -277,11 +333,23 @@ function mountHistory(goal) {
       const key = iso(d),
         done = dates.has(key),
         label = full(d) + (done ? " · " + tr("Checked in") : "");
-      cells += `<time datetime="${key}" aria-label="${label}" title="${label}" class="${done ? "checked" : ""}" ${d === month ? 'style="grid-column:' + (offset + 1) + '"' : ""} ${key === day() ? 'aria-current="date"' : ""}>${num(dayOf(d))}${done ? icon(Check, 12) : ""}</time>`;
+      const tag = draft ? "button" : "time";
+      const attrs = draft
+        ? `type="button" data-date="${key}" aria-pressed="${done}" ${key > day() && !done ? "disabled" : ""}`
+        : `datetime="${key}"`;
+      cells += `<${tag} ${attrs} aria-label="${label}" title="${label}" class="${done ? "checked" : ""}" ${d === month ? 'style="grid-column:' + (offset + 1) + '"' : ""} ${key === day() ? 'aria-current="date"' : ""}>${num(dayOf(d))}${done ? icon(Check, 12) : ""}</${tag}>`;
     }
     root.querySelector(".goalGrid").innerHTML = cells;
   }
   root.onclick = (e) => {
+    const date = e.target.closest("[data-date]")?.dataset.date;
+    if (draft && date) {
+      if (dates.has(date)) dates.delete(date);
+      else if (date <= day()) dates.add(date);
+      draw();
+      root.querySelector(`[data-date="${date}"]`).focus({ preventScroll: true });
+      return;
+    }
     const button = e.target.closest("[data-step]");
     if (!button) return;
     const step = Number(button.dataset.step);
@@ -858,8 +926,11 @@ function render() {
   ${filter ? `<button class="chip" data-action="clear">${escape(listName(listFor(filter)))} ${icon(X, 14)}</button>` : ""}
   ${shown.map(row).join("") || `<div class="empty">${icon(ListChecks, 32)}${done.length ? tr("All caught up!") : tr("No tasks here yet.")}</div>`}
   ${done.length && view !== "Completed" ? `<button class="completed" data-action="expand" aria-expanded="${expanded}">${icon(expanded ? ChevronDown : ChevronRight, 17)}${tr("Completed")} <b>${num(done.length)}</b></button>${expanded ? done.map(row).join("") : ""}` : ""}`;
-  if (goal)
+  if (goal) {
+    $("#taskContent").insertAdjacentHTML("afterbegin",
+      `<button class="adjustProgress" data-action="adjustProgress" aria-haspopup="dialog">${icon(Pencil, 16)}${tr("Adjust progress")}</button>`);
     $("#taskContent").insertAdjacentHTML("beforeend", noteSection(goal));
+  }
   if (goal?.type === "daily") mountHistory(goal);
   watch.refresh();
   pomo.refresh();
@@ -1148,6 +1219,8 @@ document.addEventListener("click", (e) => {
       notify(escape(goal.name) + " · " + goalSummary(goal));
       break;
     }
+    case "adjustProgress":
+      return adjustProgress(goalFor(view));
     case "goalEdit":
       return goalForm(goalFor(view));
     case "removeGoal":

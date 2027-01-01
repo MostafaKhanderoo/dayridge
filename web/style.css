@@ -1617,7 +1617,35 @@ kbd {
   color: var(--muted);
   padding: 6px 0;
 }
-.goalGrid time {
+.adjustProgress {
+  margin-top: 16px;
+  color: var(--purple);
+  background: color-mix(in srgb, var(--purple) 10%, transparent);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#editDates .goalGrid {
+  gap: 4px;
+}
+#editDates button:disabled {
+  opacity: .38;
+  cursor: default;
+}
+#editDates .goalGrid button:enabled:hover {
+  outline: 2px solid var(--purple);
+}
+#editDates .goalGrid button {
+  gap: 0;
+  position: relative;
+}
+#editDates .goalGrid svg {
+  position: absolute;
+  bottom: 0;
+  right: 1px;
+}
+.goalGrid :is(time, button) {
   width: 100%;
   height: 44px;
   background: color-mix(in srgb, var(--muted) 7%, transparent);
@@ -1667,7 +1695,7 @@ kbd {
   .goalGrid {
     gap: 5px;
   }
-  .goalGrid time {
+  .goalGrid :is(time, button) {
     height: 36px;
     font-size: 13px;
     gap: 0;

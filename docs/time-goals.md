@@ -10,6 +10,14 @@ Select the pencil beside the goal name. Type new values or use **−** and **+**
 
 With 10 hours earned, lowering a 20-hour goal to 8 hours shows 10h / 8h and marks the goal reached. Raising it to 25 hours shows 10h / 25h. Linked tasks, focus time and notes stay intact. Cancel discards edits.
 
+## Correct time already earned
+
+Open the goal and choose **Adjust progress**. Enter your full corrected total in hours, minutes or both. Choose **Save changes**. Type 0 explicitly to reset the total. Cancel leaves it unchanged. The pencil still edits the target.
+
+For a 100-hour goal with 20 hours from tasks, entering 30 saves a +10 hour correction. Another completed hour brings progress to 31/100. Entering 15 instead of 30 when tasks total 20 saves a −5 hour correction. To remove a correction, enter the displayed **From tasks** amount.
+
+The correction replaces the previous one. Progress equals task minutes plus the signed correction, with a floor of zero. If task credit falls below a negative correction, that correction remains until edited. The editor shows both amounts. If a timer changes task credit during editing, review the refreshed values before saving. No task, timer log or dated activity is created. To assign time to a particular date, record a task.
+
 ## How credit works
 
 Adding a task from a time goal preselects it. A linked task requires positive time spent. An independent task can omit duration. A scheduled start time never adds minutes.

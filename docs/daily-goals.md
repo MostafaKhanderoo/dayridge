@@ -10,6 +10,12 @@ Open the goal from the sidebar, select the pencil and use **−** or **+** besid
 
 With three check-ins, reducing the target to two shows 3 / 2 days and marks the goal reached. Increasing it to four restores 3 / 4 days. The same dates and streaks remain, and today's check-in still counts only once.
 
+## Correct past days
+
+Open **Adjust progress** and tap missing dates to add them or checked dates to remove them. Browse months to make several corrections together. The preview counts distinct dates. **Save changes** updates the [calendar and streaks](streaks.md), history and weekly activity. **Cancel** discards the selection.
+
+You can correct today or earlier days even after reaching the target. Future days cannot be added. For example, with 20/50 days recorded, selecting ten additional dates gives 30/50. Removing one gives 29/50. Dates stay unique and the target stays at 50.
+
 ## One check-in per day
 
 Each unique goal and date pair contributes once to the color in [Today’s activity](activity.md). Check-ins appear separately from completed tasks and add no time.

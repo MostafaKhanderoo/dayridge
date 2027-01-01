@@ -265,6 +265,23 @@ try {
     await summary("0m / 300h");
     await click(".circle");
     await summary("1h / 300h");
+    const correctTime = async (hours, minutes = "") => {
+      await click("[data-action=adjustProgress]");
+      await page.fill("dialog [name=hours]", hours);
+      await page.fill("dialog [name=minutes]", minutes);
+      await submit();
+    };
+    await correctTime("30", "15");
+    await summary("30h 15m / 300h");
+    await click(".circle");
+    await summary("29h 15m / 300h");
+    await click(".circle");
+    await correctTime("", "20");
+    await summary("20m / 300h");
+    await correctTime("0");
+    await summary("0m / 300h");
+    await correctTime("1");
+    await summary("1h / 300h");
     await click("[data-action=goalEdit]");
     await click('[aria-label="Increase hours"]');
     await submit();
@@ -532,6 +549,28 @@ try {
     await checkIn.click();
     await streaks("1 day", "2 days");
     await summary("3 / 50 days");
+    await click("[data-action=adjustProgress]");
+    await click('#editDates [data-step="1"]');
+    assert.equal(await page.locator("#editDates [data-date]:enabled").count(), 0);
+    await click('#editDates [data-step="0"]');
+    const todayKey = await page.locator("#editDates [aria-current]").getAttribute("data-date");
+    const yesterday = new Date(todayKey);
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+    const missedDate = yesterday.toISOString().slice(0, 10);
+    async function toggleYesterday() {
+      if (todayKey.endsWith("-01")) await click('#editDates [data-step="-1"]');
+      await click(`#editDates [data-date="${missedDate}"]`);
+    }
+    await toggleYesterday();
+    await page.screenshot({ path: "screenshots/correct" + width + ".png" });
+    await submit();
+    await summary("4 / 50 days");
+    await streaks("4 days", "4 days");
+    await click("[data-action=adjustProgress]");
+    await toggleYesterday();
+    await submit();
+    await summary("3 / 50 days");
+    await streaks("1 day", "2 days");
     assert(await page.locator(".goalGrid .checked[aria-current]").isVisible());
     await click('[data-step="-1"]');
     assert.equal(await page.locator(".goalGrid [aria-current]").count(), 0);

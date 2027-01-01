@@ -14,6 +14,8 @@ If you're reading this on a computer, scan the code with your iPhone camera. It 
 
 This is a Home Screen web app. It has no IPA, signing certificate, subscription, weekly renewal or laptop requirement. Open it online periodically to receive changes. Close other Dayridge windows and reopen the app if an update is waiting.
 
+To check for the progress update, open a goal from the sidebar and look for **Adjust progress**. Enter the corrected [time total](time-goals.md) or select [check-in dates](daily-goals.md), then tap **Save changes**. Keep your existing Home Screen icon when updating.
+
 The planner stores data locally. Existing desktop and browser profiles do not sync to your phone. The installed app may have separate storage from Safari. Export each planner from Settings and save the JSON in Files before removing the icon or clearing data. Windows supports importing that export. The iPhone version has no restore screen. Background timers and chimes can be delayed when iOS suspends the app.
 
 Use one address consistently. If you already created tasks on a private preview, keep using that installation and back up your records. The public site cannot read another site's local storage.

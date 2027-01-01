@@ -18,6 +18,8 @@ A time target or linked task needs a positive combined duration. The duration wa
 
 Goal target buttons have keyboard focus and English or Persian labels that identify both the direction and the unit. Adjusting a value triggers the same validation as typing. A positive value clears the missing-time alert. On narrow screens the two time fields stack vertically.
 
+The [progress editor](time-goals.md) allows an explicit zero. Leaving both fields blank prompts for a total. The daily editor disables future dates and announces the draft count. Both editors support Persian and English.
+
 ## Checks
 
 Enter a target first and save with spaces for the name. Verify the prompt appears, correct the name and confirm the target is retained. Repeat with a missing duration, then enter 90 minutes and confirm it displays as 1 hour 30 minutes. Check both languages.

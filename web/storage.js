@@ -68,7 +68,10 @@ export function validate(data, key = planner) {
     check(name(g.name) && natural(g.target) && g.target > 0);
     if (g.type === "daily")
       check(Array.isArray(g.dates) && g.dates.every(validDate));
-    else check(g.type === undefined || g.type === "time");
+    else {
+      check(g.type === undefined || g.type === "time");
+      check(g.adjustmentMinutes === undefined || Number.isSafeInteger(g.adjustmentMinutes));
+    }
   }
   for (const n of notes) {
     check(

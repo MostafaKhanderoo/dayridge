@@ -6,8 +6,10 @@ The web version uses local storage for the current origin and profile. A differe
 
 | Key | Contents | Export |
 | --- | --- | --- |
-| `dayridge-v1` | Tasks, lists, goals, check-in dates, preferences and Pomodoro state when initialized | Settings JSON |
+| `dayridge-v1` | Tasks, lists, notes, goals, time corrections, check-in dates, preferences and Pomodoro state when initialized | Settings JSON |
 | `dayridge-watch-v1` | Stopwatch base, start and laps | Separate lap CSV |
+
+[Time corrections](time-goals.md) use an optional signed integer `adjustmentMinutes` on each time goal. Older planners default to zero. [Daily corrections](daily-goals.md) reuse the existing dates array. Both stay in the selected profile and its JSON export. Windows import checks integer corrections in [storage.js](../web/storage.js). If saving fails, the editor restores the previous value in memory and keeps the draft open for retry.
 
 These are the Default profile keys. [Additional profiles](profiles.md) use the same keys with a unique ID suffix and a shared dayridge-profiles index. The [Android app](android.md) keeps records in WebView storage and sends exports to the system document picker. Windows stores the index and each record as separate files. Export each planner individually.
 

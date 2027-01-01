@@ -10,6 +10,8 @@ The checkmark count shows completed tasks only. Daily check-ins still affect the
 
 Gray means zero. Four progressively deeper purple shades represent one, two, three and four or more. The number continues past four. An ≈ indicates that at least one older task has no recorded completion date. Open the day to see which entries use their scheduled date instead.
 
+[Check-in corrections](daily-goals.md) affect the color and detail for the selected dates. A [time correction](time-goals.md) changes only the goal total because it has no task date.
+
 ## How time is assigned
 
 The number below the count uses hours and minutes. For example, 1:05 is 65 minutes. Open a day to see each task's time, including timer work on tasks completed another day. Check-ins add no time.

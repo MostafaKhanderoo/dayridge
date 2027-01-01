@@ -4,6 +4,8 @@
 
 Open a daily goal to browse months with the arrows. **Today** returns to the current month. Highlighted checkmarks identify saved dates and a separate outline identifies today. The calendar is read-only. Expand check-in history for a newest-first list.
 
+Use **Adjust progress** to open an editable copy of the calendar. Date buttons expose the full localized date and pressed state to assistive technology. Space or Enter toggles a focused date. The live count previews the selection. Saving recalculates both streaks from the corrected dates. For example, adding Wednesday between Monday–Tuesday and Thursday joins them into a four-day run. Removing Wednesday restores the gap.
+
 ## Counting rules
 
 `mountHistory` in [app.js](../web/app.js) sorts unique local dates and compares neighboring calendar days using [schedule.js](../web/schedule.js). The longest streak is the largest consecutive run. The current streak is the final run if it ends today or yesterday. A full missed day ends the current run. Browsing another month does not change either statistic.
